@@ -1,7 +1,7 @@
 # Last Chip
 
-Appka na domácí pokerové večery a trénink pre-flopu. Běží v prohlížeči i bez internetu, data
-zůstávají jen v zařízení.
+Appka na domácí pokerové večery, trénink pre-flopu a poker proti počítači. Běží v prohlížeči i bez internetu. Data
+zůstávají v zařízení, dokud nezaložíš společnou partu nebo se k ní nepřipojíš.
 
 Otevřít a nainstalovat: https://adamstocek.github.io/last-chip/
 

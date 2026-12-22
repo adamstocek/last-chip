@@ -1,7 +1,7 @@
 {
  "name": "Last Chip",
  "short_name": "Last Chip",
- "description": "Domácí pokerové večery a trénink pre-flopu",
+ "description": "Domácí pokerové večery, trénink pre-flopu a poker proti počítači",
  "lang": "cs",
  "id": "./",
  "start_url": "./",

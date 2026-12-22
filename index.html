@@ -190,6 +190,54 @@ table.detail th:first-child,table.detail td:first-child{text-align:left}
 .legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:-1px}
 .mistake{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}.tbl .pc{animation:deal .35s ease-out both}.tbl .pc.c2{animation-delay:.08s}@keyframes deal{from{opacity:0;translate:0 30px}}}
+/* ---------- game against the computer: sizes scale with the table (1u = 1/350 of its width) ---------- */
+body.table #app{padding:12px 12px 0;max-width:520px;display:flex;flex-direction:column;min-height:calc(100dvh - 180px)}
+body.hand #app{padding-top:12px}
+.ghead{padding:0}.ghead .lbl{font-size:11px;letter-spacing:.08em;text-align:center}
+.gline{margin:8px 0 0;text-align:center;font-weight:600;font-size:15px;min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{position:relative;container-type:inline-size;width:min(100%,480px,calc((100dvh - 262px)*.72));aspect-ratio:350/486;margin:auto}
+.gt>*{--u:.285714cqw;position:absolute}
+.gt .rim{left:8%;top:11%;width:84%;height:80%;border-radius:50%;background:var(--rim);border:1.5px solid var(--gold)}
+.gt .felt{left:12%;top:13.8%;width:76%;height:74.4%;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#255a44,var(--acc) 70%)}
+.gt .bline{left:19%;top:19.5%;width:62%;height:63%;border-radius:50%;border:1px solid rgba(176,141,87,.45)}
+.gs{transform:translate(-50%,-50%);width:calc(74*var(--u));display:flex;flex-direction:column;align-items:center}
+.gs .tok{width:calc(38*var(--u));height:calc(38*var(--u));font-size:calc(17*var(--u));position:relative;z-index:1}
+.gs .plate{position:relative;z-index:2;margin-top:calc(-7*var(--u));border-radius:calc(7*var(--u));padding:calc(2*var(--u)) calc(6*var(--u));text-align:center;font:500 calc(11.5*var(--u))/1.2 var(--sans);min-width:calc(58*var(--u))}
+.gs .plate b{display:block;font-weight:600}.gs .plate span{font-family:var(--serif);font-weight:600;color:var(--acc)}
+.gs em{position:absolute;top:calc(-9*var(--u));z-index:3;font:600 calc(10.5*var(--u))/1.5 var(--sans);background:var(--ink);color:var(--bg);border-radius:99px;padding:0 calc(7*var(--u))}
+.gs.on .tok{outline:calc(3*var(--u)) solid var(--goldSoft)}.gs.on .plate,.gs.win .plate{border-color:var(--gold);box-shadow:0 0 0 calc(1.5*var(--u)) var(--gold)}
+.gs.fold .tok,.gs.fold .plate{background:var(--card);border-color:var(--line);color:#8C8676;border-style:solid;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:calc(11.5*var(--u))}.gs.fold .tok{font-size:calc(17*var(--u));font-family:var(--serif)}.gs.fold .plate span{color:#8C8676}.gs.fold em{background:var(--chip);color:var(--mute)}
+.gs .backs{position:absolute;left:calc(46*var(--u));top:calc(2*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));z-index:2}
+.gs .backs i{width:calc(15*var(--u));height:calc(22*var(--u))}.gs .backs i:last-child{left:calc(9*var(--u))}
+.gs .gc{position:absolute;z-index:3;top:calc(-8*var(--u));display:flex;gap:calc(2*var(--u))}
+.gt .pc.mini{--w:calc(32*var(--u));box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.gt .pc.mini .r1{font-size:calc(15*var(--u))}.gt .pc.mini .s1{width:calc(12*var(--u));height:calc(12*var(--u))}
+.gt .bet{font-size:calc(13*var(--u));transform:translate(-50%,-50%);gap:calc(4*var(--u))}
+.gt .chipi{width:calc(14*var(--u));height:calc(14*var(--u))}
+.gt .dbtn{width:calc(20*var(--u));height:calc(20*var(--u));font-size:calc(11*var(--u));transform:translate(-50%,-50%);z-index:2}
+.gt .pot small{font-size:calc(10*var(--u))}.gt .pot b{font-size:calc(21*var(--u));line-height:1.15}
+.gbo{transform:translateX(-50%);display:flex;gap:calc(4*var(--u));height:calc(57*var(--u))}
+.gt .pc{animation:none;position:relative;--w:calc(38*var(--u));flex:none}
+.gt .pc.bo{--w:calc(40*var(--u));box-shadow:0 3px 7px rgba(0,0,0,.28)}
+.gt .pc.bo:after{display:none}.gt .pc.bo .r1{font-size:calc(19*var(--u));left:10%;top:7%}.gt .pc.bo .r2,.gt .pc.bo .s1{display:none}.gt .pc.bo .s2{top:68%;width:50%;height:auto}
+.gh{transform:translateX(-50%);display:flex;gap:calc(3*var(--u))}
+.gh .pc{--w:calc(68*var(--u))}.gh .pc:first-child{transform:rotate(-5deg)}.gh .pc:last-child{transform:rotate(5deg)}
+.gh.fold{opacity:.4}
+.gt .heroplate{font-size:calc(13.5*var(--u));padding:calc(5*var(--u)) calc(13*var(--u))}
+.gt .heroplate.on{box-shadow:0 0 0 calc(2.5*var(--u)) var(--goldSoft)}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sizes .chip{min-height:44px;font-size:14px;padding:0 4px;background:var(--bg)}
+body.table .foot{padding-top:8px}
+input[type=range]{min-height:36px;padding:0;border:0;background:none;accent-color:var(--acc);margin:4px 0}
+.chip.opt{padding:10px 8px;white-space:normal;line-height:1.25}
+.chip.opt small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}
+.dec{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dec p{margin:3px 0 0;font-size:15px;line-height:1.45}
+.dec .mk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pos);color:var(--paper)}
+.dec .mk svg{width:16px;height:16px}
+.dec.meh .mk{background:var(--gold);color:var(--ink)}.dec.bad .mk{background:var(--neg)}
+.better{font-size:13px;font-weight:600;color:var(--wine);text-align:right;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.gt .new .pc,.gt .pc.new{animation:deal2 .3s ease-out both}@keyframes deal2{from{opacity:0;translate:0 14px}}}
 @media(max-width:420px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.lb{grid-template-columns:5em minmax(0,1fr) 5.5em}}
 </style>
 </head>
@@ -208,11 +256,18 @@ table.detail th:first-child,table.detail td:first-child{text-align:left}
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const LS='poker-vecery-v1',LST='last-chip-trenink-v1';
+const LS='poker-vecery-v1',LST='last-chip-trenink-v1',LSO='last-chip-online-v1';
+/* Shared party. ONLINE is injected by tools/export.py into the web build; ON is this device's membership. */
+const ONLINE=window.LAST_CHIP_ONLINE||null;
+let ON=null,api=null,unsub=[],reqs=[];
+if(ONLINE)try{const o=JSON.parse(localStorage.getItem(LSO)||'null');if(o&&o.gid&&o.role)ON=o}catch(e){}
+const canEdit=()=>!ON||ON.role==='host';
+const store=()=>ON?LS+'-'+ON.gid:LS;
 const S={settings:{group:'Čtvrteční poker',cur:'Kč',buyIn:200},players:{},games:{}};
 let db=null,view='home',gid=null,draft=null,pending=false,TS=null;
-try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.settings={...S.settings,...d.settings};S.players=d.players||{};S.games=d.games||{}}}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+function loadLocal(){S.settings={group:'Čtvrteční poker',cur:'Kč',buyIn:200};S.players={};S.games={};try{const d=JSON.parse(localStorage.getItem(store())||'null');if(d){S.settings={...S.settings,...d.settings};S.players=d.players||{};S.games=d.games||{}}}catch(e){}}
+loadLocal();
+const saveLocal=()=>{try{localStorage.setItem(store(),JSON.stringify(S))}catch(e){}};
 let TR={hands:[],sessions:[],best:0};
 try{const d=JSON.parse(localStorage.getItem(LST)||'null');if(d)TR={hands:d.hands||[],sessions:d.sessions||[],best:d.best||0}}catch(e){}
 const saveTR=()=>{TR.hands=TR.hands.slice(-2000);TR.sessions=TR.sessions.slice(-200);try{localStorage.setItem(LST,JSON.stringify(TR))}catch(e){}};
@@ -243,7 +298,7 @@ const delGame=id=>{delete S.games[id];changed(true);write('games/'+id,null)};
 const putPlayer=p=>{S.players[p.id]=p;changed(true);write('players/'+p.id,p)};
 const delPlayer=id=>{delete S.players[id];changed(true);write('players/'+id,null)};
 const putSettings=()=>{changed(true);write('meta/settings',S.settings)};
-function newPlayer(name){name=name.trim();if(!name)return null;const ex=Object.values(S.players).find(p=>p.name.toLowerCase()===name.toLowerCase());if(ex){if(ex.archived){ex.archived=false;putPlayer(ex)}return ex.id}const p={id:uid(),name,created:Date.now(),archived:false};putPlayer(p);return p.id}
+function newPlayer(name){name=name.trim();if(!name)return null;const ex=Object.values(S.players).find(p=>p.name.toLowerCase()===name.toLowerCase());if(ex){if(ex.archived&&canEdit()){ex.archived=false;putPlayer(ex)}return ex.id}const p={id:uid(),name,created:Date.now(),archived:false};putPlayer(p);return p.id}
 
 function changed(local){saveLocal();const a=document.activeElement;if(!local&&a&&app.contains(a)&&a.tagName==='INPUT'){pending=true;return}render()}
 app.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!(document.activeElement?.tagName==='INPUT'&&app.contains(document.activeElement))){pending=false;render()}},50));
@@ -259,7 +314,7 @@ const unpaid=()=>gamesSorted().filter(g=>g.status==='done').flatMap(g=>(g.paymen
 function sheet(html,mount){const bg=document.createElement('div');bg.className='sheetbg';bg.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(bg);const close=()=>bg.remove();bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close()});mount&&mount(bg.firstChild,close);bg.querySelector('input')?.focus();return close}
 function confirmSheet(text,yes,fn){sheet(`<h3>${esc(text)}</h3><div class="row"><button class="btn grow" data-close>Zpět</button><button class="btn pri grow" id="yes">${esc(yes)}</button></div>`,(el,close)=>el.querySelector('#yes').onclick=()=>{close();fn()})}
 
-function go(v,id){view=v;gid=id||null;history.replaceState(null,'','#'+(v==='game'&&gid?'game/'+gid:v));render();scrollTo(0,0)}
+function go(v,id){view=v;gid=id||null;clearTimeout(PT);if(PQ)endHand();history.replaceState(null,'','#'+(v==='game'&&gid?'game/'+gid:v));render();scrollTo(0,0);if(v==='play')playLoop()}
 function foot(html){const f=document.getElementById('foot');f.hidden=!html;document.getElementById('footin').innerHTML=html||''}
 function nextThursdays(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((4-d.getDay()+7)%7));const a=[ymd(d)];d.setDate(d.getDate()+7);a.push(ymd(d));return a}
 
@@ -386,7 +441,8 @@ function vTrain(){
     return `<span class="lbl">Pre-flop</span><h1>Trénink</h1><p class="sub">Dostaneš karty a místo u stolu, ty rozhodneš: fold, call, nebo raise. Hned uvidíš, jestli správně a proč.</p>
     <div class="acc-card"><span class="lbl">Celková úspěšnost</span><div class="big">${n?pct(ok,n)+' %':'—'}</div><div class="sm">${n?n+' '+plural(n,'ruka','ruce','rukou')+' · nejlepší série '+TR.best:'Zatím žádná ruka'}</div>
     ${last.length?`<div class="spark" aria-hidden="true">${last.map(s=>`<i style="height:${Math.max(6,pct(s.ok,s.n)*.56)}px"></i>`).join('')}</div>`:''}</div>
-    <h2>Režimy</h2><div class="list">${MODES.map(x=>{const o=by[x.m]||(x.m==='mix'?{n,ok}:null);return `<div class="item click" data-train="${x.m}" tabindex="0" role="button"><div class="grow"><div class="name">${x.t}</div><div class="meta">${x.s}</div></div><div class="amt ${weak&&weak[0]===x.m?'neg':''}">${o&&o.n?pct(o.ok,o.n)+' %':'—'}</div><span class="meta">›</span></div>`}).join('')}</div>
+    <h2>Proti počítači</h2><div class="list">${playItem()}</div>
+    <h2>Pre-flop režimy</h2><div class="list">${MODES.map(x=>{const o=by[x.m]||(x.m==='mix'?{n,ok}:null);return `<div class="item click" data-train="${x.m}" tabindex="0" role="button"><div class="grow"><div class="name">${x.t}</div><div class="meta">${x.s}</div></div><div class="amt ${weak&&weak[0]===x.m?'neg':''}">${o&&o.n?pct(o.ok,o.n)+' %':'—'}</div><span class="meta">›</span></div>`}).join('')}</div>
     ${weak?`<p class="note neg">Nejslabší místo: ${MODE_NAME[weak[0]].toLowerCase()}</p>`:''}
     <p class="note">Rozsahy jsou orientační pro stůl 6 hráčů a 100 BB, zjednodušené pro trénink.</p>`}
   const head=`<div class="row between"><button class="btn sm" data-act="quit">← Konec</button><span class="num" style="color:var(--mute)">${TS.done?TS.n:TS.i} / ${TS.n}</span></div><div class="progress"><i style="width:${(TS.done?1:(TS.i-(TS.ans?0:1))/TS.n)*100}%"></i></div>`;
@@ -409,6 +465,401 @@ function vTrain(){
     <div class="row between wrap" style="gap:6px"><span class="lbl">${esc(title)}</span><div class="legend">${legend}</div></div>${gridHtml(sc)}
     <p class="note">${esc(handName(sc.key))} je v tabulce zvýrazněná zlatě.</p>`}
 
+/* ================= POKER GAME: ENGINE ================= */
+/* No-limit hold'em against the computer. No DOM here, tools/test/engine.py runs this block on its own.
+   A game is plain JSON (saved after every step). Cards are 0-51: rank = c>>2 (0 is a deuce, 12 an ace), suit = c&3.
+   Bots and the review only use public information: position, actions and the board, never hidden cards. */
+const PK=(()=>{
+let rnd=Math.random;
+const HK='23456789TJQKA',int=n=>Math.floor(rnd()*n),any=a=>a[int(a.length)],sig=x=>1/(1+Math.exp(-x));
+const card=c=>({r:HK[c>>2],s:'shdc'[c&3]});
+const keyOf=(a,b)=>{if(a>>2<b>>2)[a,b]=[b,a];const x=HK[a>>2],y=HK[b>>2];return x===y?x+y:x+y+((a&3)===(b&3)?'s':'o')};
+
+/* ---------- hand evaluation ---------- */
+const BITS=new Uint8Array(8192),STR=new Int8Array(8192).fill(-1);
+for(let i=1;i<8192;i++){BITS[i]=BITS[i>>1]+(i&1);if((i&0x100F)===0x100F)STR[i]=3;for(let h=4;h<13;h++)if((i>>(h-4)&31)===31)STR[i]=h}
+const hiBit=m=>31-Math.clz32(m),topN=(m,n)=>{while(BITS[m]>n)m&=m-1;return m};
+function score(a,b,c,d){
+  const all=a|b|c|d,f=BITS[a]>4?a:BITS[b]>4?b:BITS[c]>4?c:BITS[d]>4?d:0;
+  if(f&&STR[f]>=0)return 8<<20|STR[f];
+  const four=a&b&c&d;if(four){const q=hiBit(four);return 7<<20|q<<4|hiBit(all&~(1<<q))}
+  const three=(a&b&(c|d))|(c&d&(a|b)),two=(a&b)|(a&c)|(a&d)|(b&c)|(b&d)|(c&d);
+  if(three){const t=hiBit(three),r=two&~(1<<t);if(r)return 6<<20|t<<4|hiBit(r)}
+  if(f)return 5<<20|topN(f,5);
+  if(STR[all]>=0)return 4<<20|STR[all];
+  if(three){const t=hiBit(three);return 3<<20|t<<13|topN(all&~(1<<t),2)}
+  if(two){const p=hiBit(two),r=two&~(1<<p);if(r){const q=hiBit(r);return 2<<20|p<<8|q<<4|hiBit(all&~(1<<p)&~(1<<q))}return 1<<20|p<<13|topN(all&~(1<<p),3)}
+  return topN(all,5)}
+const M=[0,0,0,0];
+const evalCards=cs=>{M[0]=M[1]=M[2]=M[3]=0;for(const c of cs)M[c&3]|=1<<(c>>2);return score(M[0],M[1],M[2],M[3])};
+const many=r=>RN[HK[r]][1],one=r=>RN[HK[r]][0],PLUR=['dvojky','trojky','čtyřky','pětky','šestky','sedmičky','osmičky','devítky','desítky','kluci','dámy','králové','esa'];
+function handText(v){const k=v>>20,x=v&0xFFFFF;
+  return k===8?(x===12?'královská postupka':'postupka v barvě'):k===7?'čtveřice '+many(x>>4):k===6?`full house, ${PLUR[x>>4]} a ${PLUR[x&15]}`:k===5?'flush':k===4?'postupka':k===3?'trojice '+many(x>>13):k===2?`dva páry, ${PLUR[x>>8]} a ${PLUR[x>>4&15]}`:k===1?'pár '+many(x>>13):'nejvyšší karta '+one(hiBit(x))}
+
+/* ---------- all 1326 starting hands, best first (Chen points, small pairs lifted) ---------- */
+const CA=[],CB=[],PR=new Float32Array(1326),IDX={};
+for(let a=1;a<52;a++)for(let b=0;b<a;b++){IDX[a*52+b]=CA.length;CA.push(a);CB.push(b)}
+const idx=(a,b)=>IDX[a>b?a*52+b:b*52+a];
+{const pts=i=>{const h=Math.max(CA[i]>>2,CB[i]>>2),l=Math.min(CA[i]>>2,CB[i]>>2),s=(CA[i]&3)===(CB[i]&3),v=h===12?10:h===11?8:h===10?7:h===9?6:(h+2)/2;
+    if(h===l)return Math.max(5,v*2)+(h<5?1.5:0)+h/50;const g=h-l-1;return v+(s?2:0)-[0,1,2,4,5][Math.min(g,4)]+(g<2&&h<10?1:0)+h/50+l/500};
+  const o=CA.map((_,i)=>[pts(i),i]).sort((x,y)=>y[0]-x[0]);for(let i=0;i<o.length;){let j=i;while(j<o.length&&Math.abs(o[j][0]-o[i][0])<1e-9)j++;for(let k=i;k<j;k++)PR[o[k][1]]=(i+j)/2/1326;i=j}}
+
+/* How strong every starting hand is on this board: 0-1 among all hands, draws added. -1 = uses a board card. */
+let stCache=[];
+function strengths(board){
+  const key=board.join();const hit=stCache.find(x=>x.key===key);if(hit)return hit.s;
+  const m=[0,0,0,0];for(const c of board)m[c&3]|=1<<(c>>2);const bAll=m[0]|m[1]|m[2]|m[3],dead=new Set(board),s=new Float32Array(1326).fill(-1),v=[];
+  for(let i=0;i<1326;i++){const a=CA[i],b=CB[i];if(dead.has(a)||dead.has(b))continue;m[a&3]|=1<<(a>>2);m[b&3]|=1<<(b>>2);v.push([score(m[0],m[1],m[2],m[3]),i,drawOuts(m,bAll,a,b,board.length)]);
+    m[a&3]&=~(1<<(a>>2));m[b&3]&=~(1<<(b>>2))}
+  v.sort((x,y)=>x[0]-y[0]);
+  for(let i=0;i<v.length;){let j=i;while(j<v.length&&v[j][0]===v[i][0])j++;const p=(i+j)/2/v.length;for(let k=i;k<j;k++)s[v[k][1]]=p+(1-p)*Math.min(.5,v[k][2]*(board.length===3?.04:.021));i=j}
+  stCache.push({key,s});if(stCache.length>6)stCache.shift();return s}
+function drawOuts(m,bAll,a,b,n){if(n>4)return 0;let o=0;
+  if(BITS[m[0]]>4||BITS[m[1]]>4||BITS[m[2]]>4||BITS[m[3]]>4)return 0;
+  if(BITS[m[a&3]]===4||BITS[m[b&3]]===4)o+=9;
+  const all=m[0]|m[1]|m[2]|m[3];if(STR[all]<0)for(let r=0;r<13;r++)if(!(all>>r&1)&&STR[all|1<<r]>=0&&STR[bAll|1<<r]<0)o+=o>=9?3:4;
+  return o}
+function outsOf(cards,board){const m=[0,0,0,0];for(const c of board)m[c&3]|=1<<(c>>2);const bAll=m[0]|m[1]|m[2]|m[3];for(const c of cards)m[c&3]|=1<<(c>>2);return drawOuts(m,bAll,cards[0],cards[1],board.length)}
+
+/* ---------- game and hand ---------- */
+const LEVELS=[[10,20,0],[15,30,0],[25,50,0],[50,100,100],[75,150,150],[100,200,200],[150,300,300],[200,400,400],[300,600,600],[500,1000,1000],[1000,2000,2000]],HANDS_PER_LEVEL=8;
+const NAMES=['Ludvík','Bohouš','Vlasta','Kamil','Zdena','Oto','Radka','Hugo','Dáša','Emil','Milada','Ctirad'];
+/* L = how many hands they play, agg = betting for value, bl = bluffs, call = how much worse than the price they still call. */
+const STYLES={rock:{t:'opatrný typ',L:.7,agg:.45,bl:.03,call:.05},tag:{t:'vyrovnaný typ',L:1,agg:.7,bl:.12,call:.01},lag:{t:'útočný typ',L:1.4,agg:.8,bl:.22,call:-.01},station:{t:'zvědavý typ, často dorovnává',L:1.8,agg:.35,bl:.03,call:-.09,limp:.6}};
+const LINEUP={parta:['station','station','rock','lag','station','tag','rock'],pro:['tag','lag','tag','rock','tag','lag','tag']};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=int(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function newGame({mode,n,opp}){
+  const names=shuffle([...NAMES]),st=shuffle([...LINEUP[opp]]),stack=mode==='sng'?1500:1000;
+  const seats=[{hero:true,name:'Ty',stack}];for(let i=1;i<n;i++)seats.push({name:names[i],style:st[i-1],stack});
+  return {v:1,mode,n,opp,seats,btn:int(n),no:0,sb:5,bb:10,ante:0,buy:stack,spent:stack,hand:null,over:null,sum:{n:0,ok:0,meh:0,bad:0}}}
+const inPlay=G=>G.seats.map((s,i)=>i).filter(i=>!G.seats[i].out);
+const nextOf=(G,i,ok)=>{for(let k=1;k<=G.seats.length;k++){const j=(i+k)%G.seats.length;if(ok(j))return j}return -1};
+function newHand(G){
+  if(G.mode==='sng'){const l=LEVELS[Math.min(LEVELS.length-1,Math.floor(G.no/HANDS_PER_LEVEL))];[G.sb,G.bb,G.ante]=l}
+  else G.seats.forEach(s=>{if(!s.hero&&(s.stack<40*G.bb||s.stack>300*G.bb))s.stack=100*G.bb});
+  G.no++;const act=inPlay(G),on=i=>!G.seats[i].out;G.btn=nextOf(G,G.btn,on);
+  const deck=shuffle([...Array(52).keys()]),sb=act.length===2?G.btn:nextOf(G,G.btn,on),bbS=nextOf(G,sb,on);
+  const order=[];let i=bbS;do{i=nextOf(G,i,on);order.push(i)}while(i!==bbS);
+  const H=G.hand={deck,board:[],st:0,sb,bbS,order,pl:{},cur:G.bb,min:G.bb,dead:0,raises:0,log:[],dec:[],turn:-1,done:false,res:null};
+  act.forEach(i=>H.pl[i]={c:[deck.pop(),deck.pop()].sort((a,b)=>b-a),bet:0,tot:0,start:G.seats[i].stack,fold:false,allin:false,acted:false,last:''});
+  put(G,sb,G.sb);put(G,bbS,G.bb);if(G.ante){const a=Math.min(G.ante,G.seats[bbS].stack);G.seats[bbS].stack-=a;H.dead=a;if(!G.seats[bbS].stack)H.pl[bbS].allin=true}
+  H.turn=findTurn(G,bbS);return G}
+function put(G,i,amount){const s=G.seats[i],p=G.hand.pl[i],a=Math.min(amount,s.stack);s.stack-=a;p.bet+=a;p.tot+=a;if(!s.stack)p.allin=true;return a}
+const live=H=>H.order.filter(i=>!H.pl[i].fold),potOf=H=>H.order.reduce((a,i)=>a+H.pl[i].tot,H.dead);
+/* Next seat that still has something to decide on this street, or -1. */
+function findTurn(G,from){const H=G.hand,l=live(H);if(l.length<2)return -1;const can=l.filter(i=>!H.pl[i].allin);
+  if(!can.length||(can.length===1&&H.pl[can[0]].bet>=Math.max(...l.filter(i=>i!==can[0]).map(i=>H.pl[i].bet))))return -1;
+  return nextOf(G,from,i=>H.pl[i]&&!H.pl[i].fold&&!H.pl[i].allin&&(!H.pl[i].acted||H.pl[i].bet<H.cur))}
+function legal(G,i){const H=G.hand,p=H.pl[i],s=G.seats[i],need=Math.max(0,H.cur-p.bet),call=Math.min(need,s.stack),max=p.bet+s.stack;
+  const rivals=live(H).some(j=>j!==i&&!H.pl[j].allin);
+  return {call,check:!need,raise:rivals&&!p.acted&&max>H.cur,min:Math.min(max,H.cur+H.min),max}}
+/* a: fold | check | call | raise (to = total bet on this street; a bet is a raise from zero) */
+function act(G,i,a,to){
+  const H=G.hand,p=H.pl[i],L=legal(G,i);if(H.turn!==i)throw new Error('not on turn');
+  if(a==='fold'&&L.check)a='check';if(a==='check'&&!L.check)a='fold';if(a==='call'&&L.check)a='check';if(a==='raise'&&!L.raise)a=L.check?'check':'call';
+  if(a==='raise')to=Math.round(Math.min(L.max,Math.max(L.min,to||0)));
+  const e={st:H.st,p:i,a,pot:potOf(H),call:L.call,cur:H.cur,raises:H.raises,behind:H.order.length-1-H.order.indexOf(i),n:H.order.length,eff:effBB(G,i)};
+  if(G.seats[i].hero)H.dec.push(judge(G,i,a,to));
+  if(a==='fold')p.fold=true;
+  else if(a==='call')put(G,i,L.call);
+  else if(a==='raise'){const by=to-H.cur;e.bet=!H.cur;put(G,i,to-p.bet);if(by>=H.min){H.min=by;for(const j of H.order)if(j!==i)H.pl[j].acted=false}H.cur=to;H.raises++;e.to=to}
+  p.acted=true;e.allin=p.allin;p.last=a==='raise'?(e.bet?'bet':'raise'):a;H.log.push(e);
+  H.turn=findTurn(G,i);return e}
+/* One step of the game: a bot acts, the next street is dealt, or the hand is settled. The hero acts through act(). */
+function step(G){const H=G.hand;if(H.done)return;
+  if(H.turn>=0){if(G.seats[H.turn].hero)return;const d=bot(G,H.turn);return act(G,H.turn,d[0],d[1])}
+  if(live(H).length<2||H.st===3)return settle(G);
+  H.st++;for(let k=H.st===1?3:1;k;k--)H.board.push(H.deck.pop());
+  for(const i of H.order){const p=H.pl[i];p.bet=0;p.acted=false;if(!p.fold)p.last=''}
+  H.cur=0;H.min=G.bb;H.raises=0;H.turn=findTurn(G,G.btn)}
+function settle(G){
+  const H=G.hand,l=live(H),win={},from=nextOf(G,G.btn,i=>H.pl[i]),seq=[];let j=from;do{seq.push(j);j=nextOf(G,j,i=>H.pl[i])}while(j!==from);
+  const pot=potOf(H),val={};if(l.length>1)l.forEach(i=>val[i]=evalCards([...H.pl[i].c,...H.board]));
+  let prev=0,dead=H.dead;
+  for(const lv of [...new Set(H.order.map(i=>H.pl[i].tot))].filter(x=>x>0).sort((a,b)=>a-b)){
+    const inn=H.order.filter(i=>H.pl[i].tot>=lv);let part=(lv-prev)*inn.length;prev=lv;let el=inn.filter(i=>!H.pl[i].fold);
+    if(!el.length){dead+=part;continue}part+=dead;dead=0;
+    const best=Math.max(...el.map(i=>val[i]??0));el=el.length>1?el.filter(i=>val[i]===best):el;
+    const each=Math.floor(part/el.length);let odd=part-each*el.length;seq.filter(i=>el.includes(i)).forEach(i=>{win[i]=(win[i]||0)+each+(odd-->0?1:0)})}
+  if(dead){const w=l[0];win[w]=(win[w]||0)+dead}
+  for(const i in win)G.seats[i].stack+=win[i];
+  H.done=true;H.turn=-1;H.res={pot,win,val,net:Object.fromEntries(H.order.map(i=>[i,(win[i]||0)-(H.pl[i].start-(G.seats[i].stack-(win[i]||0)))]))};
+  for(const d of H.dec){G.sum.n++;G.sum[d.g]++}
+  if(G.mode==='sng'){
+    const bust=H.order.filter(i=>!G.seats[i].stack).sort((a,b)=>H.pl[b].start-H.pl[a].start),left=H.order.length-bust.length;
+    bust.forEach((i,k)=>{G.seats[i].out=true;G.seats[i].place=left+1+k});if(left===1){const w=H.order.find(i=>G.seats[i].stack);G.seats[w].place=1}
+    const h=G.seats.find(s=>s.hero);if(h.place)G.over={place:h.place,of:G.n}}}
+
+/* ---------- situation before the flop ---------- */
+const effBB=(G,i)=>{const H=G.hand,o=live(H).filter(j=>j!==i);return Math.min(H.pl[i].start,Math.max(...o.map(j=>H.pl[j].start)))/G.bb};
+const POSN={8:['UTG','UTG+1','LJ','HJ','CO','BTN','SB','BB'],7:['UTG','LJ','HJ','CO','BTN','SB','BB'],6:['UTG','HJ','CO','BTN','SB','BB']};
+const posOf=(H,i)=>{const n=H.order.length,k=H.order.indexOf(i);return n>5?POSN[n][k]:POSN[6][6-n+k]};
+const EARLY={7:parseRange('77+, ATs+, A5s, KJs+, QJs, JTs, AQo+'),6:parseRange('77+, ATs+, A5s-A4s, KTs+, QJs, JTs, T9s, AJo+, KQo')};
+const OPENP=[1,.42,.45,.28,.2,.17,.12,.1],PUSHP=[1,.6,.34,.26,.2,.17,.145,.12];
+const openP=(behind,n)=>n===2?.8:OPENP[behind],pushP=(behind,eff)=>Math.min(.95,PUSHP[behind]*(eff<=5?1.45:eff<=8?1.15:eff<=10?1:.88));
+const openSet=(behind,n)=>n===2?null:EARLY[behind]||RFI[['','SB','BTN','CO','HJ','UTG'][behind]];
+const BBX={CO:['TT+, AQs+, AKo, A5s-A4s, KQs','99-22, AJs-A2s, KJs-K7s, QJs-Q8s, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, AQo-A8o, KTo+, QTo+, JTo'],HJ:['JJ+, AQs+, AKo, A5s-A4s','TT-22, AJs-A2s, K9s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 76s, 65s, 54s, AQo-ATo, KJo+'],UTG:['QQ+, AKs, AKo, A5s','JJ-22, AQs-A6s, A4s-A2s, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AQo-AJo, KQo']};
+for(const k in BBX){const [r,c]=BBX[k].map(parseRange);r.forEach(x=>c.delete(x));BBX[k]={r,c}}
+function vsSets(op,hero){const o=['UTG','UTG+1','LJ'].includes(op)?'UTG':op;
+  if(hero==='BB')return BBD[o]||BBX[o];if(hero==='SB')return TBF[o]||{r:VS.UTG.r,c:new Set()};return VS[o]||VS.CO}
+function pre(G,i){const H=G.hand,l=H.log.filter(e=>e.st===0),r=l.filter(e=>e.a==='raise'),k=r[0]?l.indexOf(r[0]):l.length;
+  return {pos:posOf(H,i),behind:H.order.length-1-H.order.indexOf(i),n:H.order.length,raises:r.length,op:r[0]?.p,last:r[r.length-1],limps:l.slice(0,k).filter(e=>e.a==='call').length,callers:r[0]?l.slice(l.lastIndexOf(r[r.length-1])+1).filter(e=>e.a==='call').length:0,
+    eff:effBB(G,i),mine:l.some(e=>e.p===i&&e.a==='raise')}}
+
+/* ---------- what the others probably hold ---------- */
+const loose=G=>G.opp==='parta'?1.35:1,soft=(x,t)=>sig((t-x)*40);
+function preLik(e,x,L){
+  if(e.a==='raise'){if(e.raises===0)return e.allin&&e.eff<=15?soft(x,pushP(e.behind||1,e.eff)):soft(x,openP(e.behind||1,e.n)*L*(e.behind?1:.4));if(e.raises===1)return .02+soft(x,(e.allin&&e.eff<=20?.12:.075)*L);return .01+soft(x,.035*L)}
+  if(e.a==='call')return e.raises===0?soft(x,.5*L)*(1-.7*soft(x,.08)):e.raises===1?soft(x,(e.behind===0?.42:.22)*L*(e.call>e.pot*.8?.6:1))*(1-.6*soft(x,.03)):soft(x,.1*L);
+  return 1-.6*soft(x,.1)}
+const contLik=(s,f,L)=>.03+.97*sig((s-(.41+.15*Math.min(f,2))+(L>1?.045:0))*12);
+function postLik(e,s,L){const f=e.a==='raise'?(e.to-e.cur)/Math.max(1,e.pot+e.call):e.call/Math.max(1,e.pot-e.call);
+  if(e.a==='raise')return .12+.88*sig((s-(e.raises?.78:.55+.1*Math.min(f,1.5)))*11);
+  if(e.a==='call')return contLik(s,f,L)*(1-.5*sig((s-.94)*40));return 1-.55*sig((s-.72)*12)}
+/* Weights over the 1326 hands for every live opponent of seat i. */
+function ranges(G,i){const H=G.hand,L=loose(G),boards=[[],H.board.slice(0,3),H.board.slice(0,4),H.board];
+  return live(H).filter(j=>j!==i).map(j=>{const w=new Float32Array(1326).fill(1);
+    for(const e of H.log)if(e.p===j){if(!e.st)for(let k=0;k<1326;k++)w[k]*=preLik(e,PR[k],L);else{const s=strengths(boards[e.st]);for(let k=0;k<1326;k++)w[k]*=s[k]<0?0:postLik(e,s[k],L)}}
+    return {j,w}})}
+/* Monte Carlo share of the pot for these cards. inc[] = chance that an opponent stays in (at least one does). */
+const used=new Uint8Array(52);
+function equity(cards,board,opps,iters,inc){
+  used.fill(0);for(const c of cards)used[c]=1;for(const c of board)used[c]=1;
+  const cum=opps.map(o=>{const c=new Float64Array(1326);let t=0;for(let k=0;k<1326;k++){if(!used[CA[k]]&&!used[CB[k]])t+=o[k];c[k]=t}return c});
+  if(cum.some(c=>!(c[1325]>0)))return .5;
+  const bm=[0,0,0,0];for(const c of board)bm[c&3]|=1<<(c>>2);
+  const val=(a,b,m)=>{M[0]=m[0];M[1]=m[1];M[2]=m[2];M[3]=m[3];M[a&3]|=1<<(a>>2);M[b&3]|=1<<(b>>2);return score(M[0],M[1],M[2],M[3])};
+  if(board.length===5&&opps.length===1){const h=val(cards[0],cards[1],bm);let w=0;for(let k=0;k<1326;k++){const p=used[CA[k]]||used[CB[k]]?0:opps[0][k];if(p){const v=val(CA[k],CB[k],bm);w+=v<h?p:v===h?p/2:0}}return w/cum[0][1325]}
+  let sum=0,cnt=0;const hand=new Int32Array(opps.length),m=[0,0,0,0];
+  for(let t=0;t<iters;t++){const mark=[];let ok=true,any=false;hand.fill(-1);
+    for(let o=0;o<opps.length&&ok;o++){if(inc&&rnd()>inc[o])continue;any=true;let k=-1;for(let q=0;q<24;q++){const x=rnd()*cum[o][1325];let a=0,b=1325;while(a<b){const c=a+b>>1;cum[o][c]>x?b=c:a=c+1}if(!used[CA[a]]&&!used[CB[a]]){k=a;break}}
+      if(k<0){ok=false;break}hand[o]=k;used[CA[k]]=used[CB[k]]=1;mark.push(CA[k],CB[k])}
+    if(ok&&any){m[0]=bm[0];m[1]=bm[1];m[2]=bm[2];m[3]=bm[3];for(let n=board.length;n<5;n++){let c;do c=int(52);while(used[c]);used[c]=1;mark.push(c);m[c&3]|=1<<(c>>2)}
+      const h=val(cards[0],cards[1],m);let tie=1,lose=false;for(let o=0;o<opps.length;o++)if(hand[o]>=0){const v=val(CA[hand[o]],CB[hand[o]],m);if(v>h){lose=true;break}if(v===h)tie++}
+      cnt++;if(!lose)sum+=1/tie}
+    for(const c of mark)used[c]=0}
+  return cnt?sum/cnt:.5}
+
+/* ---------- computer players ---------- */
+function bot(G,i){
+  const H=G.hand,p=H.pl[i],s=STYLES[G.seats[i].style],L=legal(G,i),pot=potOf(H),bb=G.bb,need=L.call/(pot+L.call),r=rnd();
+  const size=to=>to>p.bet+.45*G.seats[i].stack?L.max:to;
+  if(!H.st){
+    const c=pre(G,i),x=PR[idx(...p.c)]+(rnd()-.5)*.03;
+    if(c.raises&&(L.call>=.3*(p.start-p.bet)||H.pl[c.last.p].allin)){const E=equity(p.c,[],ranges(G,i).map(o=>o.w),250);if(E>.62&&L.raise&&L.call<G.seats[i].stack)return ['raise',L.max];return [E>need+Math.max(.01,s.call+.03)?'call':'fold']}
+    if(!c.raises){
+      if(c.eff<=12)return x<pushP(c.behind||1,c.eff)*Math.sqrt(s.L)?['raise',L.max]:['check'];
+      const t=openP(c.behind||1,c.n)*s.L*(c.behind?1:.4)*(c.limps?.7:1);
+      if(s.limp&&c.n>2&&x>t*.3&&x<.5&&c.behind)return [L.check?'check':r<s.limp||x<t?'call':'fold'];
+      return x<t?['raise',size(bb*(2.5+c.limps+(c.pos==='SB'?.5:0)))]:['check']}
+    const oop=c.behind<2,to=H.cur*(c.raises>1?2.3:oop?3.8:3)+c.callers*H.cur;
+    if(c.raises===1){const t3=.05*s.L*(s.agg+.3);if(x<t3||(x>.1&&x<.24&&r<s.bl*.35))return ['raise',size(to)];
+      const t=(c.pos==='BB'?.36:c.pos==='SB'?.12:.16)*Math.pow(s.L,.8)*Math.sqrt(Math.min(1,2.5*bb/H.cur));return [x<t?'call':'fold']}
+    return x<.022*s.L?['raise',size(to)]:[x<.065*s.L?'call':'fold']}
+  const opp=ranges(G,i),E=equity(p.c,H.board,opp.map(o=>o.w),220),n=opp.length,outs=outsOf(p.c,H.board),good=n===1?.6:n===2?.5:.42,lead=H.log.filter(e=>e.st<H.st&&e.a==='raise').pop()?.p===i;
+  const bet=f=>['raise',size(H.cur+f*(pot+L.call))];
+  if(L.check){
+    if(!L.raise)return ['check'];
+    if(E>good&&r<s.agg+(E>.8?.1:0))return bet(any(E>.75?[.6,.75,1]:[.4,.5,.6]));
+    if(outs>=8&&r<s.agg*.5)return bet(.55);
+    if(n===1&&r<s.bl+(lead?s.agg*.3:0)&&H.st<3)return bet(any([.35,.5]));
+    if(n===1&&H.st===3&&E<.25&&r<s.bl*.8)return bet(.7);return ['check']}
+  if(L.raise&&E>good+.17&&r<s.agg*(H.raises>1?.5:.8)+(E>.9?.2:0))return bet(any([.7,1]));
+  if(L.raise&&outs>=9&&H.raises<2&&r<s.bl)return bet(.8);
+  return [E+(outs>=8&&H.st<3?.05:0)>need+s.call?'call':'fold']}
+
+/* ---------- review of the hero's decision ---------- */
+/* g: ok = good, meh = there was something better, bad = a mistake. cat groups mistakes for the statistics. */
+const pc=x=>Math.round(x*100)+' %',cz=n=>Math.round(n).toLocaleString('cs-CZ');
+const FROM={...POS_FROM,'UTG+1':'z UTG+1',LJ:'z lojacku (LJ)'};
+function judge(G,i,a,to){const H=G.hand,L=legal(G,i),d=(H.st?judgePost:judgePre)(G,i,a,to,L);
+  return {st:H.st,a,to:a==='raise'?to:0,call:a==='call'?L.call:0,bet:a==='raise'&&!H.cur,allin:a==='raise'?to===L.max:a==='call'&&L.call===G.seats[i].stack,pot:potOf(H),...d}}
+function judgePre(G,i,a,to,L){
+  const H=G.hand,p=H.pl[i],c=pre(G,i),k=keyOf(...p.c),x=PR[idx(...p.c)],from=FROM[c.pos],bb=G.bb,R=(g,why,cat,best)=>({g,why,cat,best}),deepShove=a==='raise'&&to===L.max&&to>25*bb&&c.raises<2;
+  if(a==='fold'&&L.check)a='check';
+  const big=c.raises&&(L.call>=.3*(p.start-p.bet)||H.pl[c.last.p].allin);
+  if(big){const E=equity(p.c,[],ranges(G,i).map(o=>o.w),1500),need=L.call/(potOf(H)+L.call),m=E-need,s=`Na call je potřeba ${pc(need)}, ${k} má proti pravděpodobným rukám soupeře zhruba ${pc(E)}.`;
+    if(a==='fold')return m>.09?R('bad',s+' Fold zahodil výhodnou cenu.','fold','call'):m>.04?R('meh',s+' Těsné, call byl o něco lepší.','fold','call'):R('ok',s+' Fold je v pořádku.');
+    if(m<-.07)return R('bad',s+' Na tak drahé pokračování je to málo.','call','fold');if(m<-.025)return R('meh',s+' Těsné, fold byl o něco lepší.','call','fold');return R('ok',s+' Pokračovat je správně.')}
+  if(!c.raises){
+    if(c.eff<=12){const t=pushP(c.behind||1,c.eff),s=`S ${bb1(c.eff)} se hraje hlavně all-in, nebo fold. ${cap(from)} se tlačí zhruba ${pc(t)} rukou`;
+      if(L.check)return a==='check'?R(x<t*.35?'meh':'ok',x<t*.35?s+` a ${k} mezi ně patří, all-in byl lepší.`:'Check je zdarma, slabší ruka tak uvidí flop.','push',x<t*.35?'all-in':''):R(x<t?'ok':'meh',s+(x<t?` a ${k} je dost silná.`:`, ${k} na to nestačí a check byl zdarma.`),'push','check');
+      if(a==='fold')return x<t*.7?R('bad',s+` a ${k} je mezi nimi. Fold ztrácí blindy, které potřebuješ sebrat.`,'push','all-in'):x<t*.9?R('meh',s+`, ${k} je na hraně, all-in byl lehce lepší.`,'push','all-in'):R('ok',s+`, ${k} mezi ně nepatří.`);
+      if(a==='call')return R(x<t?'meh':'bad',s+'. Pouhé dorovnání ukrojí velkou část žetonů a nevyvine tlak.','limp',x<t?'all-in':'fold');
+      return x<t*1.15?R('ok',s+` a ${k} mezi ně patří.`):R(x<t*1.6?'meh':'bad',s+`, ${k} je na to slabá.`,'loose','fold')}
+    if(L.check){if(a==='check')return x<.06?R('meh',`${k} je silná ruka. Navýšením dostaneš do banku víc žetonů od slabších rukou.`,'value','raise'):R('ok','Check je zdarma, uvidíš flop bez placení.');
+      return x<.22&&!deepShove?R('ok',`${k} je proti limpům dost silná na navýšení.`):R('meh',deepShove?'All-in je tu zbytečně velký, zaplatí ho jen lepší ruce.':`${k} je na navýšení slabší, check byl zdarma.`,'loose','check')}
+    const set=openSet(c.behind,c.n),inn=set?set.has(k):x<.8,p100=set?rangePct(set):80,near=!inn&&x<p100/100*1.25,s=`${cap(from)} se otevírá zhruba ${p100} % rukou. ${k} `;
+    if(c.limps){const spec=k.length===2||(k[2]==='s'&&x<.45);
+      if(a==='fold')return inn&&x<.16?R('meh',`${k} je dost silná na navýšení proti hráčům, kteří jen dorovnali.`,'tight','raise'):R('ok',`Proti dorovnaným blindům ${k} nic nenutí hrát.`);
+      if(a==='call')return inn&&x<.12?R('meh',`${k} si říká o navýšení, limpující mívají slabší ruce.`,'limp','raise'):spec||c.pos==='SB'&&x<.55?R('ok',`Levný flop s ${k} dává smysl, může trefit silnou ruku.`):R(x<.4?'meh':'bad',`${k} bez navýšení těžko vyhrává, fold byl lepší.`,'loose','fold');
+      return deepShove?R('meh','All-in je tu zbytečně velký, zaplatí ho jen lepší ruce.','size','raise'):inn||near?R('ok',`Navýšit proti limpům s ${k} je správně, bereš si iniciativu.`):R('meh',`${k} je na navýšení slabší. Limpující často dorovnají.`,'loose','fold')}
+    if(a==='fold')return !inn||near?R('ok',s+'do rozsahu nepatří, fold je správně.'):x>p100/100*.75?R('ok',s+'je na hraně, fold nic nestojí.'):R(x<.12?'bad':'meh',s+'do rozsahu patří, měl přijít raise.','tight','raise');
+    if(a==='call')return inn?R('meh',s+'do rozsahu patří, ale raise je lepší: jen dorovnat znamená vzdát se iniciativy.','limp','raise'):R(near?'meh':'bad',s+'do rozsahu nepatří a jen dorovnat je slabá hra.','limp','fold');
+    if(deepShove)return R(inn?'meh':'bad','All-in s tolika žetony zaplatí skoro jen lepší ruce. Stačí 2,5 BB.','size',inn?'raise 2,5 BB':'fold');
+    if(!inn&&!near)return R(x>p100/100*1.8?'bad':'meh',s+'je na to slabá.','loose','fold');
+    return to>5*bb?R('meh',s+'do rozsahu patří, ale stačí navýšit na 2,5–3 BB. Větší raise riskuje zbytečně moc.','size','menší raise'):R('ok',s+(inn?'do rozsahu patří.':'je na hraně, zahrát se dá.'))}
+  if(c.raises===1){const opP=posOf(H,c.op),V=vsSets(opP,c.pos),r=V.r.has(k),cc=V.c.has(k),prem=x<.035,huge=H.cur>4.5*bb,s=`Proti navýšení ${FROM[opP]} `,lim=c.pos==='BB'?.38:.2,near=x<lim*(huge?.7:1.05),hu=c.n===2,play=hu?x<.6:cc||near;
+    if(a==='fold')return prem?R('bad',s+`je ${k} jedna z nejsilnějších rukou, patří na 3-bet.`,'tight','3-bet'):r&&x<.1?R('meh',s+`se ${k} vyplatí 3-betnout.`,'tight','3-bet'):cc&&!huge&&x<.3||hu&&x<.4?R('meh',s+`se ${k} dá za tuhle cenu dorovnat.`,'tight','call'):R('ok',s+`je fold s ${k} v pořádku.`);
+    if(a==='call')return prem&&r?R('meh',s+`je ${k} silnější, 3-bet dostane do banku víc žetonů.`,'value','3-bet'):c.pos==='SB'&&!hu?R(r||x<.12?'meh':'bad',s+`se z malého blindu hraje 3-bet, nebo fold. Bez pozice a s velkým blindem za zády se call nevyplácí.`,'loose',r?'3-bet':'fold'):r||play?R('ok',s+`je call s ${k} v pořádku.`):R(x<lim*1.6?'meh':'bad',s+`je ${k} na call slabá, častěji narazíš na lepší ruku.`,'loose','fold');
+    if(deepShove)return R(prem?'meh':'bad','All-in s tolika žetony zaplatí skoro jen lepší ruce, menší 3-bet udělá stejnou práci levněji.','size',r?'3-bet':play?'call':'fold');
+    return r||hu&&x<.15?R('ok',s+`je 3-bet s ${k} správně.`):play&&x<.2?R('ok',s+`stačí s ${k} call, ale 3-bet se občas hrát dá.`):R(play||x<.25?'meh':'bad',s+`je ${k} na 3-bet slabá.`,'loose',cc?'call':'fold')}
+  const s=c.raises===2?'Proti 3-betu ':'Proti 4-betu a výš ',top=new Set(c.raises===2?['AA','KK','QQ','AKs','AKo']:['AA','KK']),mid=new Set(c.raises===2?['JJ','TT','99','AQs','AJs','KQs','AQo']:['QQ','AKs','AKo','JJ']);
+  if(a==='fold')return top.has(k)?R('bad',s+`je ${k} pořád skvělá ruka, tady se neskládá.`,'tight','raise'):R('ok',s+`je fold s ${k} v pořádku, soupeři ukazují sílu.`);
+  if(top.has(k))return a==='call'?R('ok',s+`s ${k} jde call i další raise.`):R('ok',s+`je raise s ${k} správně.`);
+  if(mid.has(k))return a==='call'?R('ok',s+`se ${k} dá dorovnat.`):R('meh',s+`je ${k} na další raise slabší, stačí call.`,'loose','call');
+  return R(x<.12?'meh':'bad',s+`je ${k} slabá, soupeř tu mívá hlavně nejlepší páry a AK.`,'loose','fold')}
+const bb1=n=>String(Math.round(n*10)/10).replace('.',',')+' BB';
+function holding(cards,board){const v=evalCards([...cards,...board]),k=v>>20,b=evalCards(board),br=board.map(c=>c>>2).sort((x,y)=>y-x),o=outsOf(cards,board);let t=handText(v);
+  if(k===b>>20&&k>0&&k<4&&(k!==2||(v>>4&0xFF)===(b>>4&0xFF)))t='jen to, co leží na stole ('+t+')';
+  else if(k===1){const r=v>>13&15;if((cards[0]>>2)===(cards[1]>>2))t+=r>br[0]?', vyšší než stůl':r<br[br.length-1]?', nižší než stůl':'';else{t=r===br[0]?'nejvyšší pár':r===br[1]?'druhý pár':'nízký pár';t+=` (${PLUR[r]})`}}
+  else if(!k)t='nic trefeného';
+  const fl=[0,1,2,3].some(s=>cards.some(c=>(c&3)===s)&&[...cards,...board].filter(c=>(c&3)===s).length===4)&&k<5&&board.length<5;
+  const dr=[];if(fl)dr.push('flush draw');const so=o-(fl?9:0);if(o&&so>=(fl?6:8))dr.push('oboustranný straight draw');else if(o&&so>0)dr.push('gutshot');
+  return {t:t+(dr.length?' + '+dr.join(' a '):''),draw:o>=8,k,o}}
+function judgePost(G,i,a,to,L){
+  const H=G.hand,p=H.pl[i],opp=ranges(G,i),W=opp.map(o=>o.w),pot=potOf(H),tc=L.call,need=tc/(pot+tc),n=opp.length,river=H.st===3,lv=live(H),LL=loose(G);
+  const E=equity(p.c,H.board,W,1500),me=holding(p.c,H.board),seq=[];let j=G.btn;do{j=nextOf(G,j,q=>H.pl[q]);if(lv.includes(j))seq.push(j)}while(j!==G.btn);
+  const ip=seq[seq.length-1]===i,real=river||E>.65?1:ip?.95:.87,evCall=E*real*(pot+tc)-tc+(me.draw&&!river&&tc?.04*(pot+tc):0),st=strengths(H.board);
+  const evRaise=t=>{const add=t-p.bet,f=(t-H.cur)/Math.max(1,pot+tc),inc=[],cw=opp.map(({j,w})=>{const o=new Float32Array(1326);let s=0,c=0;const out=H.pl[j].allin;for(let k=0;k<1326;k++)if(w[k]&&st[k]>=0&&!p.c.includes(CA[k])&&!p.c.includes(CB[k])){s+=w[k];o[k]=w[k]*(out?1:contLik(st[k],f,LL));c+=o[k]}inc.push(s?c/s:1);return o});
+    const allFold=inc.reduce((x,q)=>x*(1-q),1),more=opp.reduce((x,{j},q)=>x+inc[q]*Math.min(t-H.pl[j].bet,G.seats[j].stack),0)/Math.max(.01,1-allFold),cap=Math.max(...opp.map(({j})=>Math.min(add,H.pl[j].bet+G.seats[j].stack-p.bet))),Ec=equity(p.c,H.board,cw,700,inc);
+    return {ev:allFold*pot+(1-allFold)*(Ec*(pot+cap+more)-cap),f:allFold,Ec}};
+  const tries=L.raise?[.5,1].map(f=>Math.min(L.max,Math.max(L.min,Math.round(H.cur+f*(pot+tc))))):[],rs=tries.map(t=>({t,...evRaise(t)})),bestR=rs.sort((x,y)=>y.ev-x.ev)[0];
+  const vs=n>1?` proti ${n} soupeřům`:'',base=`${cap(me.t)}, šance na výhru${vs} zhruba ${pc(E)}.`,ask=tc?` Na call je potřeba ${pc(need)}.`:'',R=(g,why,cat,best)=>({g,why:base+ask+' '+why,cat,best,eq:E,need:tc?need:null,ff});let ff=null;
+  const grade=(loss,k=1)=>{const f=loss*k/pot,b=loss*k/G.bb;return f>.25&&b>1?'bad':f>.1&&b>.4?'meh':'ok'},strong=n===1?.62:n===2?.52:.45;
+  if(a==='fold'){const g=evCall>0&&E-need>.09?grade(evCall,1.4):evCall>0&&E-need>.05?'meh':'ok';
+    return g==='ok'?R('ok',E<need?'Cena je vyšší než šance, fold je správně.':'Je to těsné, fold nic zásadního nestojí.'):R(g,'Cena byla výhodná, skládat se nemělo.','fold',bestR&&bestR.ev>evCall*1.3&&E>.7?'raise':'call')}
+  if(a==='call'){const miss=need-E-(me.draw&&!river?.05:0);
+    if(evCall<0&&miss>.03)return R(miss>.09?'bad':'meh','Dorovnání stojí víc, než kolik se dlouhodobě vrátí.','call','fold');
+    if(bestR&&E>.78&&bestR.ev-evCall>.2*pot)return R(grade(bestR.ev-evCall,.5)==='ok'?'ok':'meh','Ruka je dost silná na raise, slabší ruce by zaplatily víc.','value','raise');
+    return R('ok',me.draw&&!river&&E<.5?'Za tuhle cenu se vyplatí čekat na dotažení.':'Cena je výhodná, call je správně.')}
+  if(a==='check'){const loss=bestR?bestR.ev-evCall:0;
+    if(E>strong&&bestR.Ec>.5){const g=grade(loss,river?1:.6);if(g!=='ok')return R(river?g:'meh',river?'Na riveru je to poslední příležitost, jak ze slabší ruky dostat žetony.':'Sázka by dostala do banku žetony od slabších rukou a zdražila by jim další karty.','value',`bet ${cz(bestR.t)}`)}
+    return R('ok',E>strong?'Check je v pořádku, i když vsadit se dalo také.':me.draw?'Check je v pořádku, další kartu uvidíš zdarma.':'Na sázku pro hodnotu to nestačí, check je v pořádku.')}
+  const r=evRaise(to),alt=Math.max(evCall,tc?0:-1e9),loss=alt-r.ev,g0=grade(loss),thin=E<.35&&!me.draw&&r.ev<alt&&r.f<.2,g=(ff=r.f,g0==='ok'&&thin?'meh':g0),word=tc?'Raise':'Sázka',alt1=tc?(evCall>0?'call':'fold'):'check',over=(to-H.cur)/(pot+tc);
+  if(g!=='ok')return R(g,E>.45?`${word} vyžene slabší ruce a zaplatí ji hlavně lepší (proti těm, kdo zůstanou, máš asi ${pc(r.Ec)}).`:`Jako bluff to má malou naději: soupeři složí jen asi v ${pc(r.f)} případů.`,'bluff',alt1);
+  if(over>1.6&&bestR&&bestR.ev-r.ev>.15*pot)return R('meh',`${word} je zbytečně velká na velikost banku, slabší ruce ji nezaplatí.`.replace('Raise je zbytečně velká','Raise je zbytečně velký').replace('ji nezaplatí',tc?'ho nezaplatí':'ji nezaplatí'),'size',`${tc?'raise na':'bet'} ${cz(bestR.t)}`);
+  if(over<.22&&E>strong&&pot>4*G.bb)return R('meh',`${word} je na velikost banku moc malá, od slabších rukou šlo získat víc.`.replace('Raise je na velikost banku moc malá','Raise je na velikost banku moc malý'),'size',`${tc?'raise na':'bet'} ${cz(bestR.t)}`);
+  return R('ok',E>strong||r.Ec>.5?`${word} pro hodnotu je správně, zaplatí i slabší ruce.`:me.draw?`${word} s drawem je dobrá: vyhraješ hned, nebo můžeš dotáhnout.`.replace('Raise s drawem je dobrá','Raise s drawem je dobrý'):r.f>.25?`${word} dává smysl, asi v ${pc(r.f)} případů všichni složí.`:`${word} je v pořádku, i po dorovnání zbývá dost šancí.`)}
+
+return {seed(f){rnd=f},card,keyOf,evalCards,handText,newGame,newHand,step,act,legal,posOf,potOf,live,holding,equity,ranges,strengths,PR,idx,STYLES,LEVELS,HANDS_PER_LEVEL,openSet,pushP,cz}})();
+
+/* ================= POKER GAME: UI ================= */
+const LSG='last-chip-hra-v1';
+/* g = game in progress, st = results over time, set = last chosen setup. Stays on this device, like the training. */
+let PL={g:null,st:{hands:0,ok:0,meh:0,bad:0,net:0,cash:0,leaks:{},sng:[]},set:{mode:'cash',n:6,opp:'parta'}};
+const cleanSt=x=>{const n=k=>Math.max(0,toInt(x?.[k])),L=isObj(x?.leaks)?x.leaks:{};return {hands:n('hands'),ok:n('ok'),meh:n('meh'),bad:n('bad'),net:Math.round((+x?.net||0)*10)/10,cash:n('cash'),leaks:Object.fromEntries(Object.keys(LEAK).filter(k=>toInt(L[k])>0).map(k=>[k,toInt(L[k])])),sng:(Array.isArray(x?.sng)?x.sng:[]).filter(isObj).map(y=>({p:toInt(y.p),of:toInt(y.of),t:toInt(y.t)})).filter(y=>y.p>0&&y.p<=y.of).slice(-200)}};
+const LEAK={loose:'Hraješ příliš slabé ruce',tight:'Skládáš ruce, které se mají hrát',limp:'Jen dorovnáváš místo navýšení',push:'All-in, nebo fold s málo žetony',call:'Drahé dorovnávání',fold:'Skládání za dobrou cenu',value:'Málo sázíš se silnou rukou',bluff:'Sázky, které nic nezískají',size:'Velikost sázek'};
+let PT=null,PB=null,PQ=false,PSEEN='',PSHOW=false;
+const savePL=()=>{try{localStorage.setItem(LSG,JSON.stringify(PL))}catch(e){}};
+const heroSeat=G=>G.seats.findIndex(s=>s.hero),heroTurn=()=>{const G=PL.g;return !!G?.hand&&!G.hand.done&&G.hand.turn===heroSeat(G)};
+const chipsBB=(G,n)=>(Math.round(n/G.bb*10)/10).toLocaleString('cs-CZ')+' BB';
+const PAY={6:['65 %','35 %'],8:['50 %','30 %','20 %']};
+
+function startPlay(){PL.g=PK.newHand(PK.newGame(PL.set));PQ=false;PB=null;savePL();go('play');playLoop()}
+/* Runs the table until the hero has to act. After the hero folds the rest is played at once. */
+function playLoop(){
+  clearTimeout(PT);const G=PL.g;if(view!=='play'||!G?.hand)return;const H=G.hand;
+  if(H.done||heroTurn()||PQ)return;
+  if(H.pl[heroSeat(G)].fold){while(!H.done)PK.step(G);return endHand()}
+  PT=setTimeout(()=>{if(PL.g!==G||view!=='play')return;PK.step(G);if(H.done){savePL();if(Object.keys(H.res.val).length>1){PQ=true;render();PT=setTimeout(endHand,2600);return}return endHand()}savePL();render();playLoop()},H.turn<0?750:520)}
+function endHand(){
+  clearTimeout(PT);PQ=false;PSHOW=false;const G=PL.g,H=G?.hand;if(!H?.done)return;
+  if(!H.counted){H.counted=true;const s=PL.st,h=heroSeat(G);s.hands++;for(const d of H.dec){s[d.g]++;if(d.g!=='ok'&&d.cat)s.leaks[d.cat]=(s.leaks[d.cat]||0)+1}
+    if(G.mode==='cash'){s.cash++;s.net=Math.round((s.net+H.res.net[h]/G.bb)*10)/10}if(G.over)s.sng.push({p:G.over.place,of:G.over.of,t:Date.now()})}
+  savePL();if(view==='play'){render();scrollTo(0,0)}}
+function heroAct(a,to){if(!heroTurn()||PQ)return;const G=PL.g;PK.act(G,G.hand.turn,a,to);PB=null;savePL();render();playLoop()}
+function nextDeal(){const G=PL.g;if(!G||G.over||!G.hand?.done)return;if(G.mode==='cash'&&!G.seats[heroSeat(G)].stack)return topUp();PB=null;PK.newHand(G);savePL();render();scrollTo(0,0);playLoop()}
+function topUp(){const G=PL.g,s=G.seats[heroSeat(G)],a=G.buy-s.stack;if(G.mode!=='cash'||!G.hand.done||a<=0)return;s.stack=G.buy;G.spent+=a;savePL();render();toast('Dokoupeno '+PK.cz(a))}
+function endPlay(){const G=PL.g;if(!G)return;if(G.hand&&!G.hand.done)clearTimeout(PT);PL.g=null;PQ=false;savePL();go('play')}
+function playMenu(){const G=PL.g,h=G.seats[heroSeat(G)];clearTimeout(PT);const L=PK.LEVELS[Math.min(PK.LEVELS.length-1,Math.floor((G.no-1)/PK.HANDS_PER_LEVEL)+1)];
+  sheet(`<h3>${G.mode==='sng'?'Turnaj':'Cash game'} · ${G.n} hráčů</h3><div class="list">${G.seats.filter(s=>!s.hero&&!s.out).map(s=>`<div class="item"><div class="av">${ini(s.name)}</div><div class="grow"><div class="name">${esc(s.name)}</div><div class="meta">${PK.STYLES[s.style].t}</div></div><div class="amt">${PK.cz(s.stack)}</div></div>`).join('')}</div>
+  <p class="note">${G.mode==='sng'?`Blindy ${G.sb}/${G.bb}${G.ante?', ante '+G.ante:''}. Zvyšují se každých ${PK.HANDS_PER_LEVEL} rukou, další ${L[0]}/${L[1]}.`:`Blindy ${G.sb}/${G.bb}, vloženo ${PK.cz(G.spent)}, máš ${PK.cz(h.stack+(G.hand.done?0:G.hand.pl[heroSeat(G)].tot))}.`}</p>
+  <div class="row" style="margin-top:16px"><button class="btn danger" id="pend">${G.mode==='sng'?'Vzdát turnaj':'Odejít od stolu'}</button><span class="grow"></span><button class="btn pri" data-close>Hrát dál</button></div>`,el=>{
+    el.querySelector('#pend').onclick=()=>{el.parentElement.remove();confirmSheet(G.mode==='sng'?'Vzdát turnaj? Do výsledků se nezapočítá.':'Odejít od stolu? Výsledky odehraných rukou zůstanou.','Odejít',endPlay)}})}
+/* A sheet closes in several ways, so the loop restarts once none is open. */
+document.addEventListener('click',()=>setTimeout(()=>{if(view==='play'&&PL.g&&!document.querySelector('.sheetbg')&&!PQ)playLoop()},60));
+
+/* ---------- table ---------- */
+const GS={6:[[],[34,316],[34,142],[175,42],[316,142],[316,316]],8:[[],[40,352],[27,232],[56,112],[175,42],[294,112],[323,232],[310,352]]};
+const GB={6:[[175,318],[92,300],[92,158],[175,112],[258,158],[258,300]],8:[[175,318],[98,320],[78,276],[104,146],[175,112],[246,146],[272,276],[252,320]]};
+const GD={6:[[262,420],[82,352],[80,112],[218,92],[270,112],[268,352]],8:[[262,420],[90,386],[74,206],[92,90],[218,92],[258,90],[276,206],[260,386]]};
+const LASTCZ={fold:'fold',check:'check',call:'call',bet:'bet',raise:'raise'};
+const tcard=(c,cls)=>cardHtml(PK.card(c),cls);
+function gameTable(G){
+  const H=G.hand,h=heroSeat(G),N=G.n,fresh=PSEEN!==G.no+':0';let o=`<div class="gt" role="group" aria-label="Pokerový stůl"><div class="rim"></div><div class="felt"></div><div class="bline"></div>`;
+  const show=H.done&&Object.keys(H.res.val).length>1,bets=H.order.reduce((a,i)=>a+H.pl[i].bet,0),A=(x,y)=>P(x,y);
+  G.seats.forEach((s,i)=>{const k=(i-h+N)%N,p=H.pl[i];if(!p)return;const pos=PK.posOf(H,i);
+    if(k){const [x,y]=GS[N][k],on=H.turn===i,win=show&&H.res.win[i]&&H.res.net[i]>0;
+      o+=`<div class="gs ${p.fold?'fold':''} ${on?'on':''} ${win?'win':''}" style="${A(x,y)}">${!p.fold?show?`<div class="gc">${p.c.map(c=>tcard(c,'mini')).join('')}</div>`:'<div class="backs"><i></i><i></i></div>':''}<div class="tok">${ini(s.name)}</div><div class="plate"><b>${esc(s.name)}</b><span>${p.allin&&!H.done?'all-in':PK.cz(s.stack)}</span></div>${p.last&&!H.done||p.fold?`<em>${LASTCZ[p.last]}</em>`:''}</div>`}
+    if(p.bet&&!H.done){const [x,y]=GB[N][k];o+=`<div class="bet cx" style="${A(x,y)}"><i class="chipi"></i>${PK.cz(p.bet)}</div>`}
+    if(pos==='BTN'||(H.order.length===2&&pos==='SB')){const [x,y]=GD[N][k];o+=`<div class="dbtn" style="${A(x,y)}" aria-label="Dealer">D</div>`}});
+  o+=`<div class="pot" style="${A(175,150)}"><small>Bank</small><b>${PK.cz(PK.potOf(H))}</b></div>`;
+  const seen=+PSEEN.split(':')[1]||0;o+=`<div class="gbo" style="${A(175,196)}">${H.board.map((c,i)=>tcard(c,'bo'+(PSEEN.split(':')[0]==G.no&&i<seen?'':' new'))).join('')}</div>`;
+  const me=H.pl[h],s=G.seats[h];o+=`<div class="gh ${me.fold?'fold':''} ${PSEEN.split(':')[0]==G.no?'':'new'}" style="${A(175,338)}">${me.c.map(c=>tcard(c)).join('')}</div>`;
+  o+=`<div class="heroplate ${H.turn===h?'on':''}" style="${A(175,448)}">Ty · ${PK.posOf(H,h)}<b>${me.allin&&!H.done?'all-in':PK.cz(s.stack)}</b></div>`;
+  PSEEN=G.no+':'+H.board.length;return o+'</div>'}
+function sceneNow(G){const H=G.hand,h=heroSeat(G),l=H.log[H.log.length-1];
+  if(H.done){const w=Object.keys(H.res.win).filter(i=>H.res.net[i]>0).map(i=>`${G.seats[i].name}: ${PK.handText(H.res.val[i])}`);return w.join(' · ')||'Bank se dělí'}
+  if(H.turn===h){const L=PK.legal(G,h),t=H.board.length?cap(PK.holding(H.pl[h].c,H.board).t):handName(PK.keyOf(...H.pl[h].c));return t}
+  return l&&l.st===H.st?`${G.seats[l.p].name}: ${l.a==='raise'?(l.bet?'bet ':'raise na ')+PK.cz(l.to):l.a}${l.allin&&l.a!=='check'?' (all-in)':''}`:['Rozdáno','Flop','Turn','River'][H.st]}
+
+/* ---------- betting controls ---------- */
+function presets(G,L){const H=G.hand,pot=PK.potOf(H)+L.call,f=x=>Math.min(L.max,Math.max(L.min,Math.round(H.cur+x*pot))),b=x=>Math.min(L.max,Math.max(L.min,Math.round(x)));
+  const a=H.st?[['⅓ banku',f(1/3)],['⅔ banku',f(2/3)],['Bank',f(1)]]:H.raises?[['3×',b(H.cur*3)],['4×',b(H.cur*4)],['Bank',f(1)]]:[['2,5 BB',b(G.bb*2.5)],['3 BB',b(G.bb*3)],['5 BB',b(G.bb*5)]];return [...a,['All-in',L.max]]}
+function betFoot(G){
+  const H=G.hand,i=heroSeat(G),L=PK.legal(G,i),pr=presets(G,L);if(PB===null||PB<L.min||PB>L.max)PB=L.raise?pr[H.st?1:0][1]:null;
+  const callAll=L.call===G.seats[i].stack;
+  foot(`${L.raise?`<div class="sizes">${pr.map(([t,v])=>`<button class="chip ${PB===v?'on':''}" data-size="${v}">${t}</button>`).join('')}</div>${L.max>L.min?`<input type="range" id="bet" aria-label="Velikost sázky" min="0" max="100" step="1" value="${Math.round(Math.log(PB/L.min)/Math.log(L.max/L.min)*100)}" aria-valuetext="${PK.cz(PB)}">`:''}`:''}
+  <div class="actions" style="grid-template-columns:repeat(${(L.check?1:2)+(L.raise?1:0)},1fr)">${L.check?'':'<button class="btn strong" data-pact="fold">Fold</button>'}<button class="btn strong" data-pact="${L.check?'check':'call'}">${L.check?'Check':'Call '+PK.cz(L.call)+(callAll?' (all-in)':'')}</button>${L.raise?`<button class="btn pri" data-pact="raise" id="rbtn">${raiseLabel(L)}</button>`:''}</div>`)}
+const raiseLabel=L=>PB>=L.max?'All-in '+PK.cz(L.max):(PL.g.hand.cur?'Raise ':'Bet ')+PK.cz(PB);
+
+/* ---------- views ---------- */
+const optRow=(k,opts)=>`<div class="seg">${opts.map(([v,t,s])=>`<button class="chip opt ${PL.set[k]===v?'on':''}" data-pset="${k}:${v}" aria-pressed="${PL.set[k]===v}">${t}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`;
+const goodPct=s=>pct(s.ok,s.ok+s.meh+s.bad);
+function vPlay(){
+  const G=PL.g;if(G?.hand)return G.hand.done&&!PQ?vHand(G):vTable(G);
+  const s=PL.st,n=s.ok+s.meh+s.bad,leak=Object.entries(s.leaks).sort((a,b)=>b[1]-a[1])[0],w=s.sng.filter(x=>x.p===1).length,t=s.sng.filter(x=>x.p<=PAY[x.of===8?8:6].length).length;
+  foot('<button class="btn pri big" data-pact="start">Sednout ke stolu</button>');
+  return `<button class="btn sm" data-go="train">← Trénink</button><h1>Hra u stolu</h1><p class="sub">Texas hold’em proti počítači, o hrací žetony. Po každé ruce dostaneš rozbor svých rozhodnutí.</p><div class="rule"></div>
+  <label class="f">Co hrajeme</label>${optRow('mode',[['cash','Cash game','100 BB, blindy se nemění'],['sng','Turnaj','1 500 žetonů, blindy rostou']])}
+  <label class="f">Hráčů u stolu</label>${optRow('n',[[6,'6'],[8,'8']])}
+  <label class="f">Soupeři</label>${optRow('opp',[['parta','Domácí parta','volnější, často dorovnají'],['pro','Zkušení','vybírají si ruce a tlačí']])}
+  ${s.hands?`<h2>Tvoje výsledky</h2><div class="stats"><div class="stat"><b>${goodPct(s)} %</b><span>dobrých tahů</span></div><div class="stat"><b>${s.hands.toLocaleString('cs-CZ')}</b><span>${plural(s.hands,'ruka','ruce','rukou')}</span></div><div class="stat"><b>${s.cash?(s.net>0?'+':s.net<0?'−':'')+Math.abs(Math.round(s.net)).toLocaleString('cs-CZ')+' BB':'—'}</b><span>cash celkem</span></div></div>
+  <div class="list">${leak?`<div class="item"><div class="grow"><div class="name">${LEAK[leak[0]]}</div><div class="meta">nejčastější chyba</div></div><div class="amt neg">${leak[1]}×</div></div>`:''}${s.sng.length?`<div class="item"><div class="grow"><div class="name">Turnaje</div><div class="meta">${w}× výhra, ${t}× na placeném místě</div></div><div class="amt">${s.sng.length}</div></div>`:''}</div>`:''}
+  <p class="note">Rozbor je odhad: počítá šanci proti rukám, které soupeři podle svého hraní pravděpodobně drží. V turnaji nepočítá s cenou postupu na placená místa.</p>`}
+const playHead=G=>`<div class="row between ghead"><button class="btn sm" data-go="train" aria-label="Zpět na trénink, hra se uloží">←</button><span class="lbl">${G.mode==='sng'?'Turnaj':'Cash'} ${G.sb}/${G.bb}${G.ante?' · ante '+G.ante:''} · ruka ${G.no}</span><button class="btn sm" data-pact="menu">Stůl</button></div>`;
+function vTable(G){if(heroTurn())betFoot(G);else foot('');return `${playHead(G)}<p class="gline" role="status">${esc(sceneNow(G))}</p>${gameTable(G)}`}
+const MARK={ok:['Dobře','<path d="M5 12l5 5 9-10"/>'],meh:['Šlo lépe','<path d="M12 5v9M12 18.5v.5"/>'],bad:['Chyba','<path d="M6 6l12 12M18 6L6 18"/>']};
+const actName=d=>d.a==='raise'?(d.allin?'all-in ':d.bet?'bet ':'raise na ')+PK.cz(d.to):d.a==='call'?'call '+PK.cz(d.call)+(d.allin?' (all-in)':''):d.a;
+function vHand(G){
+  const H=G.hand,h=heroSeat(G),me=H.pl[h],net=H.res.net[h],vals=H.res.val,D=H.dec,bad=D.filter(d=>d.g==='bad').length,meh=D.filter(d=>d.g==='meh').length,s=G.seats[h];
+  const sum=!D.length?'Všichni složili dřív, než přišla řada na tebe.':bad?`${bad} ${plural(bad,'chyba','chyby','chyb')}${meh?` a ${meh}× šlo lépe`:''}. ${net>0?'Tentokrát to vyšlo, dlouhodobě ale taková hra prodělává.':'Podívej se níž, kde přesně.'}`:meh?`Bez velké chyby, ${meh}× šlo zahrát lépe.`:net<0&&!me.fold?'Zahráno správně, jen to tentokrát nevyšlo.':D.length===1?'Správně zahráno.':'Všechna rozhodnutí byla správná.';
+  const names=['Pre-flop','Flop','Turn','River'],rows=H.order.filter(i=>i!==h&&(PSHOW||vals[i]!==undefined)).sort((a,b)=>(vals[b]??-1)-(vals[a]??-1));
+  const line=i=>`<div class="item"><div class="row" style="gap:4px;${H.pl[i].fold?'opacity:.5':''}">${H.pl[i].c.map(c=>tcard(c,'mini')).join('')}</div><div class="grow"><div class="name">${esc(G.seats[i].name)} <span class="meta">${PK.posOf(H,i)}</span></div><div class="meta">${vals[i]!==undefined?cap(PK.handText(vals[i])):H.pl[i].fold?'fold':'bez ukázání'}</div></div><div class="amt ${H.res.net[i]>0?'pos':''}">${H.res.net[i]>0?'+':H.res.net[i]<0?'−':''}${PK.cz(Math.abs(H.res.net[i]))}</div></div>`;
+  const wn=Object.keys(H.res.win).map(Number).filter(i=>H.res.net[i]>0),noShow=!Object.keys(vals).length&&!wn.includes(h);
+  const bust=G.mode==='cash'&&!s.stack,low=G.mode==='cash'&&s.stack&&s.stack<G.buy*.6;
+  foot(G.over?'<button class="btn pri big" data-pact="new">Nová hra</button>':bust?`<button class="btn pri big" data-pact="topup">Dokoupit ${PK.cz(G.buy)} žetonů</button>`:`<div class="row">${low?`<button class="btn big" style="width:auto" data-pact="topup">Dokoupit na ${PK.cz(G.buy)}</button>`:''}<button class="btn pri big grow" style="width:auto" data-pact="next">Další ruka →</button></div>`);
+  const place=G.over&&PAY[G.n][G.over.place-1];
+  return `${playHead(G)}${G.over?`<div class="acc-card"><span class="lbl">Konec turnaje</span><div class="big">${G.over.place}. místo</div><div class="sm">z ${G.over.of} hráčů${place?` · ${place} z banku`:''}</div></div>`:''}
+  <div class="row between" style="margin-top:14px;align-items:flex-end"><div><span class="lbl">Ty · ${PK.posOf(H,h)} · máš ${PK.cz(s.stack)}</span><h1 class="${net>0?'pos':net<0?'neg':''}" style="margin:4px 0 0">${net>0?'+':net<0?'−':''}${PK.cz(Math.abs(net))} <small class="meta">${chipsBB(G,net).replace('-','−')}</small></h1></div><div class="row" style="gap:4px">${me.c.map(c=>tcard(c,'mini')).join('')}</div></div>
+  ${H.board.length?`<div class="row" style="gap:5px;margin-top:12px"><span class="meta" style="width:44px">Stůl</span>${H.board.map(c=>tcard(c,'mini')).join('')}</div>`:''}
+  <h2>Rozbor</h2><p class="sub">${sum}</p>
+  <div class="list" style="margin-top:10px">${D.map(d=>`<div class="dec ${d.g}"><span class="mk" role="img" aria-label="${MARK[d.g][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MARK[d.g][1]}</svg></span><div class="grow"><div class="row between"><span class="name">${names[d.st]}: ${esc(actName(d))}</span>${d.best&&d.g!=='ok'?`<span class="better">lepší ${esc(d.best)}</span>`:''}</div><p>${esc(d.why)}</p></div></div>`).join('')}</div>
+  <h2>Jak to dopadlo</h2><div class="list">${noShow&&!PSHOW?wn.map(i=>`<div class="item"><div class="av">${ini(G.seats[i].name)}</div><div class="grow"><div class="name">${esc(G.seats[i].name)}</div><div class="meta">bez ukázání karet</div></div><div class="amt pos">+${PK.cz(H.res.net[i])}</div></div>`).join(''):''}${vals[h]!==undefined?line(h):''}${rows.map(line).join('')||(wn.includes(h)?'<p class="meta" style="margin:12px 0">Ostatní složili.</p>':'')}</div>
+  ${PSHOW?'':'<button class="btn sm" style="margin-top:12px" data-pact="show">Ukázat karty všech</button>'}`}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pact],[data-pset],[data-size]');if(!t||view!=='play')return;const d=t.dataset;
+  if(d.pset){const [k,v]=d.pset.split(':');PL.set[k]=k==='n'?+v:v;savePL();return render()}
+  if(d.size){PB=+d.size;return betFoot(PL.g)}
+  switch(d.pact){case 'start':return startPlay();case 'menu':return playMenu();case 'next':return nextDeal();case 'topup':return topUp();case 'new':return endPlay();case 'show':PSHOW=true;return render();
+    case 'fold':case 'check':case 'call':return heroAct(d.pact);case 'raise':return heroAct('raise',PB)}});
+document.addEventListener('input',e=>{if(e.target.id!=='bet'||!heroTurn())return;const G=PL.g,L=PK.legal(G,heroSeat(G)),v=L.min*Math.pow(L.max/L.min,e.target.value/100),st=Math.max(1,Math.round(G.bb/2));PB=+e.target.value===100?L.max:Math.max(L.min,Math.min(L.max,Math.round(v/st)*st));
+  document.getElementById('rbtn').textContent=raiseLabel(L);e.target.setAttribute('aria-valuetext',PK.cz(PB));document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('on',+b.dataset.size===PB))});
+document.addEventListener('keydown',e=>{if(view!=='play'||document.querySelector('.sheetbg')||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('button,input,[role="button"]')&&(e.key==='Enter'||e.key===' '))return;const k=e.key.toLowerCase(),G=PL.g;if(!G?.hand)return;
+  if(heroTurn()){const L=PK.legal(G,heroSeat(G));if(k==='f'&&!L.check)heroAct('fold');else if(k==='c')heroAct(L.check?'check':'call');else if(k==='r'&&L.raise)heroAct('raise',PB)}
+  else if(G.hand.done&&!PQ&&!G.over&&(k==='enter'||k===' ')){e.preventDefault();nextDeal()}});
+
 /* ================= VIEWS ================= */
 function vHome(){
   const h=new Date().getHours(),greet=h<10?'Dobré ráno':h<18?'Dobré odpoledne':'Dobrý večer';
@@ -429,7 +880,8 @@ function vHome(){
   ${up.length?`<h2>Nevyrovnáno</h2><div class="list"><div class="item click" data-go="settle" role="button" tabindex="0"><div class="grow"><div class="name">Čeká na zaplacení</div><div class="meta">${up.length} ${plural(up.length,'platba','platby','plateb')}</div></div><div class="amt neg" style="font-size:22px">${fmt(upSum)}</div><span class="meta">›</span></div></div>`:''}
   <h2>Poslední hry</h2>
   <div class="list">${done.slice(0,3).map(gameRow).join('')||'<p class="empty">Zatím žádná dohraná hra. Začni tlačítkem Nová hra.</p>'}</div>
-  <h2>Trénink</h2><div class="list"><div class="item click" data-go="train" role="button" tabindex="0"><div class="grow"><div class="name">Pre-flop rozhodnutí</div><div class="meta">${ts.n?'úspěšnost '+pct(ts.ok,ts.n)+' % · '+ts.n+' '+plural(ts.n,'ruka','ruce','rukou'):'Zkus si 20 rukou u stolu'}</div></div><span class="meta">›</span></div></div>`}
+  <h2>Trénink</h2><div class="list"><div class="item click" data-go="train" role="button" tabindex="0"><div class="grow"><div class="name">Pre-flop rozhodnutí</div><div class="meta">${ts.n?'úspěšnost '+pct(ts.ok,ts.n)+' % · '+ts.n+' '+plural(ts.n,'ruka','ruce','rukou'):'Zkus si 20 rukou u stolu'}</div></div><span class="meta">›</span></div>${playItem()}</div>`}
+const playItem=()=>{const G=PL.g,s=PL.st;return `<div class="item click" data-go="play" role="button" tabindex="0"><div class="grow"><div class="name">Hra u stolu</div><div class="meta">${G?.hand?(G.mode==='sng'?'Turnaj':'Cash game')+' rozehraná, ruka '+G.no:s.hands?s.hands.toLocaleString('cs-CZ')+' '+plural(s.hands,'ruka','ruce','rukou')+' · '+goodPct(s)+' % dobrých tahů':'Cash i turnaj proti počítači, s rozborem každé ruky'}</div></div><span class="meta">›</span></div>`};
 
 function gameRow(g){
   const pot=g.players.reduce((a,p)=>a+tin(p),0),best=[...g.players].sort((a,b)=>net(b)-net(a))[0];
@@ -456,7 +908,7 @@ function vGame(){
   const pot=g.players.reduce((a,p)=>a+tin(p),0);
   const head=`<div class="row between"><button class="btn sm" data-go="games">← Hry</button><button class="btn sm" data-act="gmenu">Upravit</button></div>`;
   const info=`${esc(fdate(g.date,{weekday:'long',day:'numeric',month:'long'}))} · blindy ${esc(g.stakes)} · buy-in ${fmt(g.buyIn)}`;
-  const modeLine=`<p class="sub" style="margin-top:8px">Vyrovnání: ${g.mode==='bank'?'přes bankéře ('+esc(pname(g.host))+')':'hráči si platí navzájem'} · <button class="btn link sm" data-act="mode">Změnit</button></p>`;
+  const modeLine=`<p class="sub" style="margin-top:8px">Vyrovnání: ${g.mode==='bank'?'přes bankéře ('+esc(pname(g.host))+')':'hráči si platí navzájem'} ${canEdit()?'· <button class="btn link sm" data-act="mode">Změnit</button>':''}</p>`;
   if(g.status==='setup'){
     foot(`<button class="btn pri big" data-act="start" ${g.players.length<2?'disabled':''}>Začít hru · ${nPlayers(g.players.length)}</button>`);
     return `${head}<h1>Soupiska</h1><p class="sub">${esc(g.name)} · ${info}</p>${modeLine}
@@ -467,11 +919,11 @@ function vGame(){
     return `${head}<h1>${esc(g.name)}</h1><p class="sub">${info}</p>
     <div class="stats"><div class="stat"><b>${fmt(pot)}</b><span>v banku</span></div><div class="stat"><b class="elapsed" data-start="${+g.started}">${dur(Date.now()-g.started)}</b><span>hraje se</span></div><div class="stat"><b>${g.players.reduce((a,p)=>a+p.buyins.length,0)-g.players.length}</b><span>rebuye</span></div></div>
     <div class="row between"><span class="lbl">Hráči ${g.players.length}</span><button class="btn sm" data-act="addp">+ Přidat hráče</button></div>
-    <div class="list" style="margin-top:10px">${g.players.map((p,i)=>`<div class="item"><div class="av">${ini(pname(p.pid))}</div><div class="grow" data-buys="${i}" style="cursor:pointer" role="button" tabindex="0"><div class="name">${esc(pname(p.pid))}</div><div class="meta">${p.buyins.length}× buy-in · upravit</div></div><div class="amt">${fmt(tin(p))}</div><button class="btn sm" data-rebuy="${i}" aria-label="Rebuy ${esc(pname(p.pid))}">+${(+g.buyIn).toLocaleString('cs-CZ')}</button></div>`).join('')}</div>`}
+    <div class="list" style="margin-top:10px">${g.players.map((p,i)=>`<div class="item"><div class="av">${ini(pname(p.pid))}</div><div class="grow" data-buys="${i}" style="cursor:pointer" role="button" tabindex="0"><div class="name">${esc(pname(p.pid))}</div><div class="meta">${p.buyins.length}× buy-in${canEdit()?' · upravit':''}</div></div><div class="amt">${fmt(tin(p))}</div><button class="btn sm" data-rebuy="${i}" aria-label="Rebuy ${esc(pname(p.pid))}">+${(+g.buyIn).toLocaleString('cs-CZ')}</button></div>`).join('')}</div>`}
   if(g.status==='cashout'){
     const outs=g.players.reduce((a,p)=>a+(+p.out||0),0),all=g.players.every(p=>p.out!==null&&p.out!=='');
     foot(`<button class="btn pri big" id="finish" data-act="finish" ${all&&outs===pot?'':'disabled'}>Vyúčtovat</button>`);
-    return `${head}<h1>Cash-out</h1><p class="sub">Zadej hodnotu žetonů každého hráče na konci hry.</p>
+    return `${head}<h1>Cash-out</h1><p class="sub">${canEdit()?'Zadej hodnotu žetonů každého hráče na konci hry.':'Správce zapisuje hodnotu žetonů. Svoje můžeš nahlásit dole.'}</p>
     <div id="chk">${chk(g)}</div>
     <div class="list">${g.players.map((p,i)=>`<div class="item"><div class="av">${ini(pname(p.pid))}</div><div class="grow"><div class="name">${esc(pname(p.pid))}</div><div class="meta">vložil ${fmt(tin(p))} · <span id="n${i}">${p.out===null||p.out===''?'':fmt(net(p),1)}</span></div></div><span class="cur">${esc(cur())}</span><input class="amtin" type="number" inputmode="numeric" min="0" data-out="${i}" value="${p.out??''}" placeholder="0" aria-label="Cash-out ${esc(pname(p.pid))}"></div>`).join('')}</div>
     <button class="btn" style="margin-top:16px" data-act="backlive">← Zpět do hry</button>`}
@@ -481,7 +933,7 @@ function vGame(){
   <div class="stats"><div class="stat"><b>${fmt(pot)}</b><span>v banku</span></div><div class="stat"><b>${g.players.length}</b><span>${plural(g.players.length,'hráč','hráči','hráčů')}</span></div><div class="stat"><b>${(g.payments||[]).filter(p=>!p.paid).length}/${(g.payments||[]).length}</b><span>nezaplaceno</span></div></div>
   <h2>Výsledky</h2>${sorted.map(x=>`<div class="lb"><span class="name">${esc(pname(x.p.pid))}</span><div class="bar">${barI(x.n,mx)}</div><span class="amt ${x.n>0?'pos':x.n<0?'neg':''}">${fmt(x.n,1)}</span></div>`).join('')}
   <h2>Kdo komu platí</h2>${payList((g.payments||[]).map((p,i)=>({...p,g,i})))||'<p class="empty">Nikdo nikomu nic nedluží.</p>'}
-  <p class="note">Zaškrtni platbu, až peníze dorazí.</p>`}
+  <p class="note">${canEdit()?'Zaškrtni platbu, až peníze dorazí.':'Platby odškrtává správce.'}</p>`}
 
 const barI=(n,mx)=>{const w=Math.abs(n)/mx*50;return `<i style="${n>=0?'left:50%':'right:50%'};width:${w}%;background:${n>=0?'var(--pos)':'var(--neg)'}"></i>`};
 const payList=ps=>ps.map(p=>`<label class="pay ${p.paid?'done':''}"><input type="checkbox" class="chk" data-pay="${esc(p.g.id)}:${p.i}" ${p.paid?'checked':''} aria-label="${esc('Zaplaceno: platí '+pname(p.f)+', dostává '+pname(p.t)+', '+fmt(p.a))}"><span class="grow who"><b>${esc(pname(p.f))}</b> → <b>${esc(pname(p.t))}</b>${view==='settle'?`<span class="meta"> · ${esc(fdate(p.g.date))}</span>`:''}</span><span class="amt">${fmt(p.a)}</span></label>`).join('');
@@ -510,16 +962,16 @@ function vPlayers(){
   <h2>Detail</h2><div style="overflow-x:auto"><table class="detail"><thead><tr><th>Hráč</th><th>Hry</th><th>Výhry</th><th>Ø/hra</th><th>Max</th><th>ROI</th></tr></thead><tbody>${st.map(s=>`<tr><td style="font-weight:600">${esc(pname(s.id))}</td><td>${s.games}</td><td>${s.wins}</td><td>${fmt(s.net/s.games,1)}</td><td>${fmt(s.best,1)}</td><td>${signPct(s.inv?Math.round(s.net/s.inv*100):0)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Bilance a statistiky se objeví po první dohrané hře.</p>'}`}
 
 function render(){
-  const v={home:vHome,games:vGames,settle:vSettle,players:vPlayers,train:vTrain,new:vNew,game:vGame}[view]||vHome;
-  app.innerHTML=v();
-  document.body.classList.toggle('focus',view==='train'&&!!TS);
-  const tab=view==='game'||view==='new'?'games':view;
+  const v={home:vHome,games:vGames,settle:vSettle,players:vPlayers,train:vTrain,play:vPlay,new:vNew,game:vGame}[view]||vHome;
+  app.innerHTML=v();if(ONLINE)decorate();
+  const tbl=view==='play'&&!!PL.g?.hand,open=tbl&&(!PL.g.hand.done||PQ);document.body.classList.toggle('focus',view==='train'&&!!TS||tbl);document.body.classList.toggle('table',open);document.body.classList.toggle('hand',tbl&&!open);
+  const tab=view==='game'||view==='new'?'games':view==='play'?'train':view;
   document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.go===tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
   document.getElementById('dot').hidden=!unpaid().length;
 }
 
 /* ---------- actions ---------- */
-function startNew(date){draft={name:S.settings.group,date:date||today(),stakes:'1/2',buyIn:+S.settings.buyIn||200,mode:'each'};go('new')}
+function startNew(date){if(!canEdit())return;draft={name:S.settings.group,date:date||today(),stakes:'1/2',buyIn:+S.settings.buyIn||200,mode:'each'};go('new')}
 function addPlayersSheet(g){
   const inG=new Set(g.players.map(p=>p.pid)),av=activePlayers().filter(p=>!inG.has(p.id));
   sheet(`<h3>Přidat hráče</h3><div class="list">${av.map(p=>`<label class="item"><input type="checkbox" class="chk" value="${esc(p.id)}"><span class="name grow">${esc(p.name)}</span></label>`).join('')||'<p class="empty">Všichni známí hráči už jsou ve hře.</p>'}</div>
@@ -565,37 +1017,45 @@ function settingsSheet(){
   const s=S.settings;
   sheet(`<h3>Nastavení party</h3><label class="f" for="sg">Název party</label><input id="sg" value="${esc(s.group)}">
   <div class="row"><div class="grow"><label class="f" for="sc">Měna</label><input id="sc" value="${esc(s.cur)}"></div><div class="grow"><label class="f" for="sb">Výchozí buy-in</label><input id="sb" type="number" value="${+s.buyIn}"></div></div>
-  <p class="note">${db?'Data se ukládají online a vidí je všichni, se kterými stránku sdílíš. Trénink zůstává jen v tomto zařízení.':'Data jsou uložená jen v tomto zařízení. Občas si stáhni zálohu.'}</p>
-  <div class="row wrap" style="margin-top:12px;gap:8px"><button class="btn sm" id="bak">${window.claude?'Kopírovat zálohu':'Stáhnout zálohu'}</button>${window.claude?'':'<button class="btn sm" id="res">Obnovit ze zálohy</button>'}</div>
+  <p class="note">${ON?'Data party jsou společná a ukládají se online. Trénink zůstává jen v tomto zařízení.':db?'Data se ukládají online a vidí je všichni, se kterými stránku sdílíš. Trénink zůstává jen v tomto zařízení.':'Data jsou uložená jen v tomto zařízení. Občas si stáhni zálohu.'}</p>
+  <div class="row wrap" style="margin-top:12px;gap:8px">${ONLINE?`<button class="btn sm" id="onl">${ON?'Parta a QR':'Hrát společně'}</button>`:''}<button class="btn sm" id="bak">${window.claude?'Kopírovat zálohu':'Stáhnout zálohu'}</button>${window.claude||!canEdit()?'':'<button class="btn sm" id="res">Obnovit ze zálohy</button>'}</div>
   <div class="row" style="margin-top:16px"><button class="btn grow" data-close>Zrušit</button><button class="btn pri grow" id="save">Uložit</button></div>`,(el,close)=>{
+    el.querySelector('#onl')?.addEventListener('click',()=>{close();ON?partySheet():onlineSheet()});
+    if(!canEdit()){el.querySelectorAll('input').forEach(i=>i.disabled=true);el.querySelector('#save').style.display='none';el.querySelector('[data-close]').textContent='Zavřít'}
     el.querySelector('#bak').onclick=exportBackup;el.querySelector('#res')?.addEventListener('click',()=>{close();restoreSheet()});
     el.querySelector('#save').onclick=()=>{s.group=el.querySelector('#sg').value.trim()||s.group;s.cur=el.querySelector('#sc').value.trim()||'Kč';s.buyIn=Math.max(0,Math.round(+el.querySelector('#sb').value))||200;putSettings();close()}})}
 /* ---------- backup ---------- */
 async function exportBackup(){
-  const text=JSON.stringify({app:'last-chip',v:1,saved:new Date().toISOString(),settings:S.settings,players:S.players,games:S.games,training:TR}),name='last-chip-zaloha-'+today()+'.json';
+  const text=JSON.stringify({app:'last-chip',v:1,saved:new Date().toISOString(),settings:S.settings,players:S.players,games:S.games,training:TR,play:PL.st}),name='last-chip-zaloha-'+today()+'.json';
   if(window.claude){try{await navigator.clipboard.writeText(text);toast('Záloha zkopírována')}catch(e){toast('Kopírování se nepovedlo')}return}
   const file=new File([text],name,{type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Záloha stažena')}
+/* Data from a backup or from other people's devices is never trusted: keep known fields, in their types. */
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),toInt=x=>Math.round(+x)||0,toStr=x=>String(x??'').slice(0,200);
+const cleanPlayer=p=>isObj(p)&&p.id&&p.name?{id:toStr(p.id),name:toStr(p.name),created:toInt(p.created),archived:!!p.archived}:null;
+function cleanGame(g){
+  if(!isObj(g)||!g.id||!Array.isArray(g.players)||!['setup','live','cashout','done'].includes(g.status))return null;
+  const o={id:toStr(g.id),created:toInt(g.created),name:toStr(g.name),date:/^\d{4}-\d\d-\d\d$/.test(g.date)?g.date:today(),stakes:toStr(g.stakes),buyIn:toInt(g.buyIn),mode:g.mode==='bank'?'bank':'each',host:g.host?toStr(g.host):null,status:g.status,
+    players:g.players.filter(isObj).map(p=>g.status==='setup'?{pid:toStr(p.pid),init:toInt(p.init)}:{pid:toStr(p.pid),buyins:(Array.isArray(p.buyins)?p.buyins:[]).map(b=>({a:toInt(b?.a),t:toInt(b?.t)})),out:p.out===null||p.out===undefined||p.out===''?null:toInt(p.out)}),
+    payments:(Array.isArray(g.payments)?g.payments:[]).filter(isObj).map(x=>({f:toStr(x.f),t:toStr(x.t),a:toInt(x.a),paid:!!x.paid}))};
+  if(g.started)o.started=toInt(g.started);if(g.ended)o.ended=toInt(g.ended);return o}
+const cleanSettings=st=>({group:toStr(st?.group)||S.settings.group,cur:toStr(st?.cur).replace(/[<>&"']/g,'').slice(0,8)||'Kč',buyIn:toInt(st?.buyIn)||200});
 /* Returns a clean copy of a backup, or throws when the text is not one. */
 function readBackup(text){
-  const d=JSON.parse(text),obj=x=>x&&typeof x==='object'&&!Array.isArray(x),num=x=>Math.round(+x)||0,str=x=>String(x??'').slice(0,200);
-  if(!obj(d)||d.app!=='last-chip'||!obj(d.players)||!obj(d.games))throw new Error('not a backup');
+  const d=JSON.parse(text);if(!isObj(d)||d.app!=='last-chip'||!isObj(d.players)||!isObj(d.games))throw new Error('not a backup');
   const players={},games={};
-  for(const p of Object.values(d.players))if(obj(p)&&p.id&&p.name)players[str(p.id)]={id:str(p.id),name:str(p.name),created:num(p.created),archived:!!p.archived};
-  for(const g of Object.values(d.games)){if(!obj(g)||!g.id||!Array.isArray(g.players)||!['setup','live','cashout','done'].includes(g.status))throw new Error('bad game');
-    const o={id:str(g.id),created:num(g.created),name:str(g.name),date:/^\d{4}-\d\d-\d\d$/.test(g.date)?g.date:today(),stakes:str(g.stakes),buyIn:num(g.buyIn),mode:g.mode==='bank'?'bank':'each',host:g.host?str(g.host):null,status:g.status,
-      players:g.players.map(p=>g.status==='setup'?{pid:str(p.pid),init:num(p.init)}:{pid:str(p.pid),buyins:(p.buyins||[]).map(b=>({a:num(b.a),t:num(b.t)})),out:p.out===null||p.out===undefined||p.out===''?null:num(p.out)}),
-      payments:(g.payments||[]).map(x=>({f:str(x.f),t:str(x.t),a:num(x.a),paid:!!x.paid}))};
-    if(g.started)o.started=num(g.started);if(g.ended)o.ended=num(g.ended);games[o.id]=o}
-  const t=obj(d.training)?d.training:{},st=obj(d.settings)?d.settings:{};
-  return {players,games,settings:{group:str(st.group)||S.settings.group,cur:str(st.cur).replace(/[<>&"']/g,'').slice(0,8)||'Kč',buyIn:num(st.buyIn)||200},
-    training:{hands:(Array.isArray(t.hands)?t.hands:[]).filter(h=>obj(h)&&MODE_NAME[h.m]).map(h=>({m:h.m,p:str(h.p),h:str(h.h),ok:!!h.ok,t:num(h.t)})),sessions:(Array.isArray(t.sessions)?t.sessions:[]).filter(x=>obj(x)&&MODE_NAME[x.m]).map(x=>({m:x.m,n:num(x.n),ok:num(x.ok),t:num(x.t)})),best:num(t.best)}}}
+  for(const x of Object.values(d.players)){const p=cleanPlayer(x);if(p)players[p.id]=p}
+  for(const x of Object.values(d.games)){const g=cleanGame(x);if(!g)throw new Error('bad game');games[g.id]=g}
+  const t=isObj(d.training)?d.training:{};
+  return {players,games,settings:cleanSettings(d.settings),
+    training:{hands:(Array.isArray(t.hands)?t.hands:[]).filter(h=>isObj(h)&&MODE_NAME[h.m]).map(h=>({m:h.m,p:toStr(h.p),h:toStr(h.h),ok:!!h.ok,t:toInt(h.t)})),sessions:(Array.isArray(t.sessions)?t.sessions:[]).filter(x=>isObj(x)&&MODE_NAME[x.m]).map(x=>({m:x.m,n:toInt(x.n),ok:toInt(x.ok),t:toInt(x.t)})),best:toInt(t.best)},play:isObj(d.play)?cleanSt(d.play):null}}
 function restoreBackup(b){
   Object.assign(S.players,b.players);Object.assign(S.games,b.games);S.settings={...S.settings,...b.settings};
   const join=(a,c)=>{const seen=new Set(a.map(x=>x.t));return [...a,...c.filter(x=>!seen.has(x.t))].sort((x,y)=>x.t-y.t)};
   TR={hands:join(TR.hands,b.training.hands),sessions:join(TR.sessions,b.training.sessions),best:Math.max(TR.best,b.training.best)};
-  saveTR();changed(true);toast('Data obnovena')}
+  if(b.play&&b.play.hands>PL.st.hands){PL.st=b.play;savePL()}
+  saveTR();changed(true);if(db){Object.values(b.players).forEach(p=>write('players/'+p.id,p));Object.values(b.games).forEach(g=>write('games/'+g.id,g));write('meta/settings',S.settings)}toast('Data obnovena')}
 function restoreSheet(){
   sheet(`<h3>Obnovit ze zálohy</h3><p class="sub">Hry a hráči ze zálohy se přidají k těm, co tu už jsou. Stejná hra se přepíše verzí ze zálohy.</p>
   <label class="f" for="bf">Soubor se zálohou</label><input id="bf" type="file" accept=".json,.txt,application/json,text/plain">
@@ -606,6 +1066,150 @@ function restoreSheet(){
       const text=f?await f.text():el.querySelector('#bt').value.trim();if(!text){msg.textContent='Vyber soubor nebo vlož text zálohy.';return}
       let b;try{b=readBackup(text)}catch(e){msg.textContent='Tohle není záloha z Last Chipu.';return}
       close();restoreBackup(b)}})}
+/* ================= SHARED PARTY ================= */
+/* groups/{gid}: private/join + private/host hold the invite codes, members/{uid} who is in and which
+   player they are, requests/{id} what a player asks the host for. Access: tools/online/firestore.rules */
+const ABC='abcdefghjkmnpqrstuvwxyz23456789',code=n=>{let o='';while(o.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n*2)))if(b<248&&o.length<n)o+=ABC[b%31];return o};
+const LINK=/(join|host)-([a-z0-9]{16})-([a-z0-9]{8,24})(?:-([A-Za-z0-9_]+))?\s*$/;
+const invite=(kind,c,game)=>location.origin+location.pathname+'#'+kind+'-'+ON.gid+'-'+c+(game?'-'+game:'');
+const base=()=>'groups/'+ON.gid+'/';
+const saveOn=()=>{try{ON?localStorage.setItem(LSO,JSON.stringify(ON)):localStorage.removeItem(LSO)}catch(e){}};
+let opening=null;
+const backend=()=>opening||(opening=ONLINE.connect().then(a=>api=a).catch(e=>{opening=null;throw e}));
+/* Firestore queues writes without a connection, so steps that need an answer check it first. */
+const needNet=()=>{if(navigator.onLine===false)throw new Error('offline')};
+const netError=e=>toast(e?.code==='permission-denied'?'Na tohle nemáš oprávnění':navigator.onLine===false?'Jsi bez internetu':'Spojení se nepovedlo');
+function stopOnline(){unsub.forEach(f=>f());unsub=[];db=null;reqs=[]}
+/* Subscribes to the party. Resolves once players and games have arrived. */
+async function startOnline(){
+  const a=await backend(),b=base(),gone=e=>{if(e?.code==='permission-denied')leaveParty('Správce tě z party odpojil')};stopOnline();
+  db={doc:p=>({set:d=>a.set(b+p,d),delete:()=>a.del(b+p)})};
+  const map=(rows,clean)=>{const o={};rows.forEach(r=>{const x=clean(r);if(x)o[x.id]=x});return o};
+  let left=2,done;const ready=new Promise(r=>done=r),got=first=>{if(first&&!--left)done()};
+  const list=(name,clean,key)=>{let first=true;unsub.push(a.onCol(b+name,null,(rows,cached)=>{if(cached&&!rows.length)return;S[key]=map(rows,clean);got(first);first=false;changed()},gone))};
+  list('players',cleanPlayer,'players');list('games',cleanGame,'games');
+  setTimeout(()=>done(),6000);
+  unsub.push(a.onDoc(b+'meta/settings',d=>{if(d){S.settings=cleanSettings(d);changed()}},()=>{}));
+  unsub.push(a.onDoc(b+'members/'+a.uid,(m,cached)=>{if(!m){if(!cached)gone({code:'permission-denied'});return}ON={...ON,role:m.role==='host'?'host':'player',pid:m.pid?toStr(m.pid):null,code:toStr(m.code)};saveOn();changed()},()=>{}));
+  unsub.push(a.onCol(b+'requests',ON.role==='host'?null:['uid',a.uid],rows=>{
+    const n=reqs.length;reqs=rows.filter(r=>['join','rebuy','out'].includes(r.type)).map(r=>({id:toStr(r.id),type:r.type,game:toStr(r.game),pid:toStr(r.pid),uid:toStr(r.uid),a:toInt(r.a),t:toInt(r.t)})).sort((x,y)=>x.t-y.t);
+    if(ON?.role==='host'&&openReqs().length>n)toast('Nová žádost od hráče');changed()},()=>{}));
+  return ready}
+async function createParty(){
+  needNet();
+  const a=await backend(),gid=code(16),b='groups/'+gid+'/',join=code(8),host=code(20),me={role:'host',code:host,pid:null,name:'',joined:Date.now()};
+  await a.set('groups/'+gid,{owner:a.uid,created:Date.now()});
+  await a.set(b+'private/host',{code:host});await a.set(b+'private/join',{code:join});await a.set(b+'members/'+a.uid,me);
+  await Promise.all([a.set(b+'meta/settings',S.settings),...Object.values(S.players).map(p=>a.set(b+'players/'+p.id,p)),...Object.values(S.games).map(g=>a.set(b+'games/'+g.id,JSON.parse(JSON.stringify(g))))]);
+  ON={gid,role:'host',pid:null,code:host};saveOn();saveLocal();await startOnline()}
+async function joinParty(k){
+  needNet();
+  const a=await backend(),path='groups/'+k.gid+'/members/'+a.uid,same=ON?.gid===k.gid,role=k.kind==='host'?'host':'player';
+  if(!same||(role==='host'&&ON.role!=='host')){
+    const pid=same?ON.pid:null;
+    await a.set(path,{role,code:k.code,pid,name:pid?pname(pid):'',joined:Date.now()});
+    stopOnline();ON={gid:k.gid,role,pid,code:k.code};saveOn();loadLocal()}
+  if(!db)await startOnline();
+  const open=()=>k.game&&S.games[k.game]?go('game',k.game):go('home');open();
+  if(!ON.pid||!S.players[ON.pid])profileSheet(open)}
+function leaveParty(msg){if(!ON)return;stopOnline();try{localStorage.removeItem(store())}catch(e){}ON=null;saveOn();loadLocal();go('home');toast(msg||'Zařízení odpojeno')}
+async function setProfile(pid){needNet();const a=await backend();await a.set(base()+'members/'+a.uid,{role:ON.role,code:ON.code,pid,name:pname(pid).slice(0,40),joined:Date.now()});ON.pid=pid;saveOn();render()}
+
+/* ---------- requests ---------- */
+const reqGame=r=>S.games[r.game],inGame=(g,pid)=>g.players.some(p=>p.pid===pid);
+const reqValid=r=>{const g=reqGame(r);return !!g&&!!S.players[r.pid]&&(r.type==='join'?['setup','live'].includes(g.status)&&!inGame(g,r.pid):r.type==='rebuy'?g.status==='live'&&inGame(g,r.pid):g.status==='cashout'&&inGame(g,r.pid))};
+const openReqs=()=>reqs.filter(reqValid);
+const reqText=r=>r.type==='join'?'chce hrát':r.type==='rebuy'?'chce rebuy '+fmt(r.a):'hlásí žetony '+fmt(r.a);
+async function ask(type,g,a=0){if(!ON.pid||!S.players[ON.pid])return profileSheet(()=>ask(type,g,a));try{needNet();const b=await backend();await b.set(base()+'requests/'+g.id+'_'+b.uid+'_'+type,{type,game:g.id,pid:ON.pid,uid:b.uid,a,t:Date.now()});toast('Odesláno správci')}catch(e){netError(e)}}
+async function closeReq(r){try{await (await backend()).del(base()+'requests/'+r.id)}catch(e){netError(e)}}
+function accept(r){
+  const g=reqGame(r);if(!g||!reqValid(r))return closeReq(r);
+  const p=g.players.find(x=>x.pid===r.pid);
+  if(r.type==='join')g.players.push(g.status==='setup'?{pid:r.pid,init:+g.buyIn}:{pid:r.pid,buyins:[{a:+g.buyIn,t:Date.now()}],out:null});
+  else if(r.type==='rebuy'){if(r.a>0&&!p.buyins.some(b=>b.t===r.t))p.buyins.push({a:r.a,t:r.t})}
+  else p.out=r.a;
+  reqs=reqs.filter(x=>x!==r);putGame(g);closeReq(r);toast(pname(r.pid)+': '+(r.type==='join'?'je ve hře':r.type==='rebuy'?'+'+fmt(r.a):fmt(r.a)))}
+
+/* ---------- what render() adds for a shared party ---------- */
+const EDIT='[data-act="new"],[data-new-date],[data-act="gmenu"],[data-act="seats"],[data-act="addp"],[data-act="start"],[data-act="tocash"],[data-act="finish"],[data-act="backlive"],[data-rm],[data-rebuy],#addform';
+function decorate(){
+  const after=view==='home'?app.querySelector('.rule'):view==='game'?app.querySelector('h1+.sub'):null,g=S.games[gid];
+  if(!ON){if(view==='home')after.insertAdjacentHTML('afterend','<div class="item click" data-on="online" role="button" tabindex="0" style="border-bottom:0"><div class="grow"><div class="name">Hrát společně</div><div class="meta">Připoj hráče QR kódem, každý uvidí hru živě</div></div><span class="meta">›</span></div>');return}
+  if(after){
+    const host=canEdit(),list=openReqs().filter(r=>host&&(view==='home'||r.game===gid)),st=ON.pid&&playerStats()[ON.pid];
+    const rows=list.map(r=>`<div class="item"><div class="av">${ini(pname(r.pid))}</div><div class="grow"><div class="name">${esc(pname(r.pid))}</div><div class="meta">${esc(reqText(r))}</div></div><button class="btn sm" data-on="no" data-req="${esc(r.id)}" aria-label="Odmítnout ${esc(pname(r.pid))}">Ne</button><button class="btn sm pri" data-on="yes" data-req="${esc(r.id)}" aria-label="Potvrdit ${esc(pname(r.pid))}">Potvrdit</button></div>`).join('');
+    const me=view!=='home'?'':`<div class="item click" data-on="party" role="button" tabindex="0"><div class="av">${ON.pid?ini(pname(ON.pid)):'?'}</div><div class="grow"><div class="name">${ON.pid?esc(pname(ON.pid)):'Vyber, kdo jsi'}</div><div class="meta">${host?'správce':'hráč'}${st?' · '+st.games+' '+plural(st.games,'hra','hry','her'):''}</div></div>${st?`<div class="amt ${st.net>0?'pos':st.net<0?'neg':''}">${fmt(st.net,1)}</div>`:''}<span class="pill">QR</span></div>`;
+    const qr=view==='game'&&g&&['setup','live'].includes(g.status)?'<div style="margin-top:12px"><button class="btn sm" data-on="qr">QR pro hráče</button></div>':'';
+    after.insertAdjacentHTML('afterend',me+qr+(rows?`<div style="margin-top:18px"><span class="lbl">Žádosti ${list.length}</span><div class="list" style="margin-top:10px">${rows}</div></div>`:''))}
+  if(canEdit())return;
+  document.querySelectorAll('#app :is('+EDIT+'),#footin :is('+EDIT+')').forEach(e=>e.remove());
+  const pick=document.getElementById('pickdate')?.parentElement;if(pick){const row=pick.parentElement;pick.remove();if(!row.querySelector('button'))row.innerHTML='<span class="sub">Zatím nic naplánováno.</span>'}
+  app.querySelectorAll('[data-init],[data-out],[data-pay]').forEach(e=>e.disabled=true);
+  app.querySelectorAll('[data-buys],[data-pl]').forEach(e=>{['data-buys','data-pl','role','tabindex','style'].forEach(a=>e.removeAttribute(a));e.classList.remove('click')});
+  if(view==='game'&&g&&g.status!=='done'){
+    const mine=reqs.find(r=>r.game===gid&&reqValid(r)),i=ON.pid&&inGame(g,ON.pid),b=(a,t)=>`<button class="btn pri big" data-on="${a}">${t}</button>`;
+    foot(mine?`<button class="btn big" data-on="cancel" data-req="${esc(mine.id)}">Čeká na správce · zrušit</button>`:g.status==='cashout'?(i?b('ask-out','Nahlásit svoje žetony'):''):i?(g.status==='live'?b('ask-rebuy','Chci rebuy +'+fmt(g.buyIn)):''):b('ask-join','Chci hrát'))}
+  else if(!document.getElementById('footin').textContent.trim())foot('')}
+function askSheet(type,g){
+  sheet(`<h3>${type==='out'?'Tvoje žetony na konci':'Rebuy'}</h3><label class="f" for="aa">Částka (${esc(cur())})</label><input id="aa" type="number" inputmode="numeric" min="0" value="${type==='rebuy'?+g.buyIn:''}"><p class="note">${type==='out'?'Správce hodnotu zkontroluje a potvrdí.':'Započítá se, až ho správce potvrdí.'}</p><p class="note neg" id="ae" role="alert"></p>
+  <div class="row" style="margin-top:16px"><button class="btn grow" data-close>Zrušit</button><button class="btn pri grow" id="ok">Odeslat</button></div>`,(el,close)=>{
+    el.querySelector('#ok').onclick=()=>{const v=el.querySelector('#aa').value,a=Math.round(+v);if(v===''||!(a>=0)||a>1e6||(type==='rebuy'&&!a)){el.querySelector('#ae').textContent='Zadej platnou částku.';return}close();ask(type,g,a)}})}
+
+/* ---------- sheets ---------- */
+const copy=async(text,msg)=>{try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){sheet(`<h3>Odkaz</h3><input readonly value="${esc(text)}"><div class="row" style="margin-top:16px"><button class="btn grow" data-close>Zavřít</button></div>`,el=>el.querySelector('input').select())}};
+const busy=async(btn,fn)=>{btn.disabled=true;try{await fn()}catch(e){console.warn(e);netError(e);btn.disabled=false}};
+const qrSvg=text=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})};
+function onlineSheet(){
+  sheet(`<h3>Hrát společně</h3><p class="sub">Hráči naskenují QR kód, vyberou svoje jméno a vidí hru živě. Rebuye a žetony potvrzuješ ty.</p>
+  <label class="f" for="jl">Mám odkaz od správce</label><div class="row"><input id="jl" autocomplete="off" autocapitalize="off" placeholder="Vlož odkaz"><button class="btn" id="jo">Připojit</button></div><p class="note neg" id="je" role="alert"></p>
+  <button class="btn pri big" id="cr" style="margin-top:12px">Založit společnou partu</button>
+  <p class="note">Založením se hráči, hry a částky z tohoto zařízení nahrají do cloudové databáze Google. Uvidí je každý, komu pošleš odkaz.</p>
+  <div class="row" style="margin-top:12px"><button class="btn grow" data-close>Zrušit</button></div>`,(el,close)=>{
+    el.querySelector('#jo').onclick=()=>{const k=readLink(el.querySelector('#jl').value);if(!k){el.querySelector('#je').textContent='Tohle není odkaz do party.';return}close();inviteSheet(k)};
+    el.querySelector('#cr').onclick=e=>busy(e.target,async()=>{await createParty();close();go('home');profileSheet(()=>partySheet())})})}
+const readLink=t=>{const m=LINK.exec(String(t).trim());return m?{kind:m[1],gid:m[2],code:m[3],game:m[4]||null}:null};
+function inviteSheet(k){
+  if(ON?.gid===k.gid&&(k.kind==='join'||ON.role==='host')){joinParty(k).catch(netError);return}
+  const phone=matchMedia('(pointer:coarse)').matches&&!matchMedia('(display-mode: standalone)').matches;
+  sheet(`<h3>${k.kind==='host'?'Připojit se jako správce':'Připojit se k partě'}</h3><p class="sub">Uvidíš hry, výsledky a platby. Tvoje jméno a částky uvidí celá parta, data leží v cloudové databázi Google.</p>
+  ${ON?'<p class="note neg">Toto zařízení je teď v jiné partě, odpojí se od ní.</p>':''}
+  ${phone?'<p class="note">Máš Last Chip jako ikonu na ploše? Otevři ho odtud a odkaz vlož v Nastavení → Hrát společně. Ikona má data oddělená od prohlížeče.</p><button class="btn sm" id="cp" style="margin-top:8px">Kopírovat odkaz</button>':''}
+  <div class="row" style="margin-top:16px"><button class="btn grow" data-close>Zrušit</button><button class="btn pri grow" id="ok">Připojit</button></div>`,(el,close)=>{
+    el.querySelector('#cp')?.addEventListener('click',()=>copy(location.origin+location.pathname+'#'+[k.kind,k.gid,k.code,k.game].filter(Boolean).join('-'),'Odkaz zkopírován'));
+    el.querySelector('#ok').onclick=async e=>{const b=e.target;b.disabled=true;try{await joinParty(k);close()}catch(err){console.warn(err);b.disabled=false;err?.code==='permission-denied'?toast('Odkaz už neplatí, řekni si o nový'):netError(err)}}})}
+function profileSheet(next){
+  sheet(`<h3>Kdo jsi?</h3><div class="list">${activePlayers().map(p=>`<div class="item click" data-me="${esc(p.id)}" role="button" tabindex="0"><div class="av">${ini(p.name)}</div><div class="grow name">${esc(p.name)}</div>${ON.pid===p.id?'<span class="pill">teď</span>':'<span class="meta">›</span>'}</div>`).join('')||'<p class="empty">V partě zatím nikdo není.</p>'}</div>
+  <label class="f" for="mn">Nejsem v seznamu</label><div class="row"><input id="mn" maxlength="40" placeholder="Tvoje jméno" autocomplete="off"><button class="btn" id="ma">Přidat mě</button></div>
+  <div class="row" style="margin-top:16px"><button class="btn grow" data-close>Později</button></div>`,(el,close)=>{
+    const choose=pid=>setProfile(pid).then(()=>{close();toast('Jsi '+pname(pid));next?.()}).catch(netError);
+    el.querySelectorAll('[data-me]').forEach(b=>{b.onclick=()=>choose(b.dataset.me);b.onkeydown=e=>{if(e.key==='Enter')choose(b.dataset.me)}});
+    el.querySelector('#ma').onclick=()=>{const id=newPlayer(el.querySelector('#mn').value);if(id)choose(id)}});
+  document.activeElement?.blur()}
+async function partySheet(game){
+  let join;try{join=(await (await backend()).get(base()+'private/join'))?.code}catch(e){return netError(e)}if(!join)return toast('Odkaz se nepovedlo načíst');
+  const link=invite('join',toStr(join),game),host=canEdit();let stop;
+  sheet(`<h3>${game?'Pozvat do hry':esc(S.settings.group)}</h3><div id="qr" role="img" aria-label="QR kód pro připojení" style="background:#fff;border:1px solid var(--gold);border-radius:6px;max-width:260px;margin:0 auto;line-height:0">${qrSvg(link)}</div>
+  <p class="sub" style="text-align:center;margin-top:10px">Naskenuj fotoaparátem v mobilu</p>
+  <div class="row" style="margin-top:12px"><button class="btn grow" id="cl">Kopírovat odkaz</button><button class="btn grow" id="pr">${ON.pid?'Jsem '+esc(pname(ON.pid))+' · změnit':'Vybrat, kdo jsem'}</button></div>
+  ${host?`<h2>Připojená zařízení</h2><div class="list" id="mem"><p class="empty">Načítám…</p></div>
+  <div class="row wrap" style="margin-top:14px;gap:8px"><button class="btn sm" id="hl">Kopírovat odkaz pro správce</button><button class="btn sm" id="nl">Nový QR kód</button></div>
+  <p class="note">Odkaz pro správce si ulož. Vrátí ti partu, když přijdeš o telefon, a kdo ho má, může měnit všechno.</p>`:''}
+  <div class="row" style="margin-top:16px"><button class="btn danger" id="lv">Odpojit zařízení</button><span class="grow"></span><button class="btn" data-close>Zavřít</button></div>`,(el,close)=>{
+    const svg=el.querySelector('#qr svg');svg.setAttribute('width','100%');svg.removeAttribute('height');
+    el.querySelector('#cl').onclick=()=>copy(link,'Odkaz zkopírován');el.querySelector('#pr').onclick=()=>{close();profileSheet()};
+    el.querySelector('#lv').onclick=()=>{close();confirmSheet(host?'Odpojit toto zařízení? Bez odkazu pro správce se jako správce nevrátíš.':'Odpojit toto zařízení od party?','Odpojit',async()=>{try{const a=await backend(),p=base()+'members/'+a.uid;stopOnline();await a.del(p)}catch(e){netError(e)}leaveParty()})};
+    if(!host)return;
+    el.querySelector('#hl').onclick=async()=>{try{const c=(await (await backend()).get(base()+'private/host')).code;copy(invite('host',toStr(c)),'Odkaz pro správce zkopírován')}catch(e){netError(e)}};
+    el.querySelector('#nl').onclick=()=>{close();confirmSheet('Vytvořit nový QR kód? Starý přestane platit, připojení hráči zůstanou.','Vytvořit',async()=>{try{await (await backend()).set(base()+'private/join',{code:code(8)});partySheet(game)}catch(e){netError(e)}})};
+    stop=api.onCol(base()+'members',null,rows=>{const box=el.querySelector('#mem');if(!box?.isConnected)return stop?.();
+      box.innerHTML=rows.map(m=>`<div class="item"><div class="grow"><div class="name">${esc(toStr(m.name)||'Nevybral jméno')}</div><div class="meta">${m.role==='host'?'správce':'hráč'}${m.id===api.uid?' · toto zařízení':''}</div></div>${m.id===api.uid?'':`<button class="btn sm danger" data-kick="${esc(m.id)}">Odpojit</button>`}</div>`).join('');
+      box.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>busy(b,()=>api.del(base()+'members/'+b.dataset.kick)))},()=>{})})}
+if(ONLINE)document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-on]');if(!t)return;const g=S.games[gid],r=reqs.find(x=>x.id===t.dataset.req);
+  switch(t.dataset.on){case 'online':return onlineSheet();case 'party':return partySheet();case 'qr':return partySheet(gid);
+    case 'yes':return r&&accept(r);case 'no':case 'cancel':return r&&closeReq(r);
+    case 'ask-join':return ask('join',g);case 'ask-rebuy':return askSheet('rebuy',g);case 'ask-out':return askSheet('out',g)}});
+
 function summary(g){
   const r=[...g.players].sort((a,b)=>net(b)-net(a)).map(p=>`${pname(p.pid)}: ${fmt(net(p),1)}`).join('\n');
   const t=(g.payments||[]).map(p=>`${pname(p.f)} → ${pname(p.t)}: ${fmt(p.a)}${p.paid?' ✓':''}`).join('\n');
@@ -666,11 +1270,15 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='addform'){e.preventDefault();const i=document.getElementById('newname'),v=i.value.trim();if(v){const ex=Object.values(S.players).find(p=>p.name.toLowerCase()===v.toLowerCase()),was=ex?.archived;newPlayer(v);toast(!ex?'Přidáno':was?ex.name+' je zpět v partě':ex.name+' už v partě je')}const n=document.getElementById('newname');n.value='';n.focus()}});
 document.getElementById('nav').addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;if(t.dataset.go==='train'&&TS&&!TS.done){go('train');return}if(TS&&TS.done)TS=null;go(t.dataset.go)});
 setInterval(()=>document.querySelectorAll('.elapsed').forEach(el=>el.textContent=dur(Date.now()-(+el.dataset.start||Date.now()))),20000);
-window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='stats')h='players';if(TABS.includes(h)&&h!==view)go(h)});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);const k=ONLINE&&readLink(h);if(k){history.replaceState(null,'','#'+view);return inviteSheet(k)}if(h==='stats')h='players';if([...TABS,'play'].includes(h)&&h!==view)go(h)});
 
-let h0=location.hash.slice(1);if(h0==='stats')h0='players';
-if(['games','settle','players','train'].includes(h0))view=h0;else if(h0.startsWith('game/')){view='game';gid=h0.slice(5)}
-render();
+try{const d=JSON.parse(localStorage.getItem(LSG)||'null');if(isObj(d)){PL.st=cleanSt(d.st);if(['cash','sng'].includes(d.set?.mode))PL.set={mode:d.set.mode,n:d.set.n===8?8:6,opp:d.set.opp==='pro'?'pro':'parta'};if(d.g?.v===1&&d.g.hand)PL.g=d.g}}catch(e){}
+if(PL.g?.hand?.done&&!PL.g.hand.counted)endHand();
+let h0=location.hash.slice(1);const k0=ONLINE&&readLink(h0);if(k0){h0='';history.replaceState(null,'','#home')}if(h0==='stats')h0='players';
+if(['games','settle','players','train','play'].includes(h0))view=h0;else if(h0.startsWith('game/')){view='game';gid=h0.slice(5)}
+render();if(view==='play')playLoop();
+if(ON)startOnline().catch(e=>{console.warn(e);toast('Bez spojení, ukazuju poslední známý stav')});
+if(k0)inviteSheet(k0);
 
 window.claude?.use?.('db').then(d=>{
   if(!d)return;db=d;const timer=setTimeout(()=>toast('Připojení k datům se nedaří, pracuji offline'),10000);
