@@ -230,6 +230,7 @@ body.hand #app{padding-top:12px}
 body.table .foot{padding-top:8px}
 input[type=range]{min-height:36px;padding:0;border:0;background:none;accent-color:var(--acc);margin:4px 0}
 .chip.opt{padding:10px 8px;white-space:normal;line-height:1.25}
+.chips.stakes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chip.opt small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}
 .dec{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .dec p{margin:3px 0 0;font-size:15px;line-height:1.45}
@@ -528,10 +529,13 @@ const NAMES=['Ludvík','Bohouš','Vlasta','Kamil','Zdena','Oto','Radka','Hugo','
 const STYLES={rock:{t:'opatrný typ',L:.7,agg:.45,bl:.03,call:.05},tag:{t:'vyrovnaný typ',L:1,agg:.7,bl:.12,call:.01},lag:{t:'útočný typ',L:1.4,agg:.8,bl:.22,call:-.01},station:{t:'zvědavý typ, často dorovnává',L:1.8,agg:.35,bl:.03,call:-.09,limp:.6}};
 const LINEUP={parta:['station','station','rock','lag','station','tag','rock'],pro:['tag','lag','tag','rock','tag','lag','tag']};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=int(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function newGame({mode,n,opp}){
-  const names=shuffle([...NAMES]),st=shuffle([...LINEUP[opp]]),stack=mode==='sng'?1500:1000;
+/* Cash stakes; the buy-in is always 100 big blinds. */
+const STAKES=['1/2','2/5','5/10','10/20','25/50','50/100'];
+function newGame({mode,n,opp,stakes}){
+  const [sb,bb]=(STAKES.includes(stakes)?stakes:'5/10').split('/').map(Number);
+  const names=shuffle([...NAMES]),st=shuffle([...LINEUP[opp]]),stack=mode==='sng'?1500:100*bb;
   const seats=[{hero:true,name:'Ty',stack}];for(let i=1;i<n;i++)seats.push({name:names[i],style:st[i-1],stack});
-  return {v:1,mode,n,opp,seats,btn:int(n),no:0,sb:5,bb:10,ante:0,buy:stack,spent:stack,hand:null,over:null,sum:{n:0,ok:0,meh:0,bad:0}}}
+  return {v:1,mode,n,opp,seats,btn:int(n),no:0,sb,bb,ante:0,buy:stack,spent:stack,hand:null,over:null,sum:{n:0,ok:0,meh:0,bad:0}}}
 const inPlay=G=>G.seats.map((s,i)=>i).filter(i=>!G.seats[i].out);
 const nextOf=(G,i,ok)=>{for(let k=1;k<=G.seats.length;k++){const j=(i+k)%G.seats.length;if(ok(j))return j}return -1};
 function newHand(G){
@@ -742,12 +746,12 @@ function judgePost(G,i,a,to,L){
   if(over<.22&&E>strong&&pot>4*G.bb)return R('meh',`${word} je na velikost banku moc malá, od slabších rukou šlo získat víc.`.replace('Raise je na velikost banku moc malá','Raise je na velikost banku moc malý'),'size',`${tc?'raise na':'bet'} ${cz(bestR.t)}`);
   return R('ok',E>strong||r.Ec>.5?`${word} pro hodnotu je správně, zaplatí i slabší ruce.`:me.draw?`${word} s drawem je dobrá: vyhraješ hned, nebo můžeš dotáhnout.`.replace('Raise s drawem je dobrá','Raise s drawem je dobrý'):r.f>.25?`${word} dává smysl, asi v ${pc(r.f)} případů všichni složí.`:`${word} je v pořádku, i po dorovnání zbývá dost šancí.`)}
 
-return {seed(f){rnd=f},card,keyOf,evalCards,handText,newGame,newHand,step,act,legal,posOf,potOf,live,holding,equity,ranges,strengths,PR,idx,STYLES,LEVELS,HANDS_PER_LEVEL,openSet,pushP,cz}})();
+return {seed(f){rnd=f},card,keyOf,evalCards,handText,newGame,newHand,step,act,legal,posOf,potOf,live,holding,equity,ranges,strengths,PR,idx,STYLES,LEVELS,STAKES,HANDS_PER_LEVEL,openSet,pushP,cz}})();
 
 /* ================= POKER GAME: UI ================= */
 const LSG='last-chip-hra-v1';
 /* g = game in progress, st = results over time, set = last chosen setup. Stays on this device, like the training. */
-let PL={g:null,st:{hands:0,ok:0,meh:0,bad:0,net:0,cash:0,leaks:{},sng:[]},set:{mode:'cash',n:6,opp:'parta'}};
+let PL={g:null,st:{hands:0,ok:0,meh:0,bad:0,net:0,cash:0,leaks:{},sng:[]},set:{mode:'cash',n:6,opp:'parta',stakes:'5/10'}};
 const cleanSt=x=>{const n=k=>Math.max(0,toInt(x?.[k])),L=isObj(x?.leaks)?x.leaks:{};return {hands:n('hands'),ok:n('ok'),meh:n('meh'),bad:n('bad'),net:Math.round((+x?.net||0)*10)/10,cash:n('cash'),leaks:Object.fromEntries(Object.keys(LEAK).filter(k=>toInt(L[k])>0).map(k=>[k,toInt(L[k])])),sng:(Array.isArray(x?.sng)?x.sng:[]).filter(isObj).map(y=>({p:toInt(y.p),of:toInt(y.of),t:toInt(y.t)})).filter(y=>y.p>0&&y.p<=y.of).slice(-200)}};
 const LEAK={loose:'Hraješ příliš slabé ruce',tight:'Skládáš ruce, které se mají hrát',limp:'Jen dorovnáváš místo navýšení',push:'All-in, nebo fold s málo žetony',call:'Drahé dorovnávání',fold:'Skládání za dobrou cenu',value:'Málo sázíš se silnou rukou',bluff:'Sázky, které nic nezískají',size:'Velikost sázek'};
 let PT=null,PB=null,PQ=false,PSEEN='',PSHOW=false;
@@ -822,7 +826,8 @@ function vPlay(){
   const s=PL.st,n=s.ok+s.meh+s.bad,leak=Object.entries(s.leaks).sort((a,b)=>b[1]-a[1])[0],w=s.sng.filter(x=>x.p===1).length,t=s.sng.filter(x=>x.p<=PAY[x.of===8?8:6].length).length;
   foot('<button class="btn pri big" data-pact="start">Sednout ke stolu</button>');
   return `<button class="btn sm" data-go="train">← Trénink</button><h1>Hra u stolu</h1><p class="sub">Texas hold’em proti počítači, o hrací žetony. Po každé ruce dostaneš rozbor svých rozhodnutí.</p><div class="rule"></div>
-  <label class="f">Co hrajeme</label>${optRow('mode',[['cash','Cash game','100 BB, blindy se nemění'],['sng','Turnaj','1 500 žetonů, blindy rostou']])}
+  <label class="f">Co hrajeme</label>${optRow('mode',[['cash','Cash game','pevné blindy podle tebe'],['sng','Turnaj','1 500 žetonů, blindy rostou']])}
+  ${PL.set.mode==='cash'?`<label class="f">Blindy a buy-in</label><div class="chips stakes">${PK.STAKES.map(v=>`<button class="chip opt ${PL.set.stakes===v?'on':''}" data-pset="stakes:${v}" aria-pressed="${PL.set.stakes===v}">${v}<small>${PK.cz(v.split('/')[1]*100)}</small></button>`).join('')}</div><p class="note">Pod blindy je buy-in v žetonech, vždy 100× velký blind.</p>`:''}
   <label class="f">Hráčů u stolu</label>${optRow('n',[[6,'6'],[8,'8']])}
   <label class="f">Soupeři</label>${optRow('opp',[['parta','Domácí parta','volnější, často dorovnají'],['pro','Zkušení','vybírají si ruce a tlačí']])}
   ${s.hands?`<h2>Tvoje výsledky</h2><div class="stats"><div class="stat"><b>${goodPct(s)} %</b><span>dobrých tahů</span></div><div class="stat"><b>${s.hands.toLocaleString('cs-CZ')}</b><span>${plural(s.hands,'ruka','ruce','rukou')}</span></div><div class="stat"><b>${s.cash?(s.net>0?'+':s.net<0?'−':'')+Math.abs(Math.round(s.net)).toLocaleString('cs-CZ')+' BB':'—'}</b><span>cash celkem</span></div></div>
@@ -1272,7 +1277,7 @@ document.getElementById('nav').addEventListener('click',e=>{const t=e.target.clo
 setInterval(()=>document.querySelectorAll('.elapsed').forEach(el=>el.textContent=dur(Date.now()-(+el.dataset.start||Date.now()))),20000);
 window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);const k=ONLINE&&readLink(h);if(k){history.replaceState(null,'','#'+view);return inviteSheet(k)}if(h==='stats')h='players';if([...TABS,'play'].includes(h)&&h!==view)go(h)});
 
-try{const d=JSON.parse(localStorage.getItem(LSG)||'null');if(isObj(d)){PL.st=cleanSt(d.st);if(['cash','sng'].includes(d.set?.mode))PL.set={mode:d.set.mode,n:d.set.n===8?8:6,opp:d.set.opp==='pro'?'pro':'parta'};if(d.g?.v===1&&d.g.hand)PL.g=d.g}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(LSG)||'null');if(isObj(d)){PL.st=cleanSt(d.st);if(['cash','sng'].includes(d.set?.mode))PL.set={mode:d.set.mode,n:d.set.n===8?8:6,opp:d.set.opp==='pro'?'pro':'parta',stakes:PK.STAKES.includes(d.set.stakes)?d.set.stakes:'5/10'};if(d.g?.v===1&&d.g.hand)PL.g=d.g}}catch(e){}
 if(PL.g?.hand?.done&&!PL.g.hand.counted)endHand();
 let h0=location.hash.slice(1);const k0=ONLINE&&readLink(h0);if(k0){h0='';history.replaceState(null,'','#home')}if(h0==='stats')h0='players';
 if(['games','settle','players','train','play'].includes(h0))view=h0;else if(h0.startsWith('game/')){view='game';gid=h0.slice(5)}
